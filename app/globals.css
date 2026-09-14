@@ -69,3 +69,18 @@ body {
 .animate-fade-up-delay-3 {
   animation: fadeUp 600ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
 }
+
+.exam-card {
+  background: #FFFFFF;
+  border: 1px solid #EAEAEA;
+  border-radius: 12px;
+  padding: 28px;
+  text-decoration: none;
+  display: block;
+  transition: box-shadow 200ms, transform 200ms;
+}
+
+.exam-card:hover {
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  transform: translateY(-1px);
+}

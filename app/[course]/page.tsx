@@ -148,30 +148,10 @@ function ExamCard({
   return (
     <Link
       href={`/${courseId}/${examType}`}
-      style={{ textDecoration: 'none' }}
+      className="exam-card animate-fade-up"
+      style={{ animationDelay: `${delay}ms` }}
     >
-      <div
-        style={{
-          background: '#FFFFFF',
-          border: '1px solid #EAEAEA',
-          borderRadius: '12px',
-          padding: '28px',
-          cursor: 'pointer',
-          transition: 'box-shadow 200ms, transform 200ms',
-          animationDelay: `${delay}ms`,
-        }}
-        className="animate-fade-up"
-        onMouseEnter={(e) => {
-          const el = e.currentTarget as HTMLDivElement;
-          el.style.boxShadow = '0 2px 12px rgba(0,0,0,0.06)';
-          el.style.transform = 'translateY(-1px)';
-        }}
-        onMouseLeave={(e) => {
-          const el = e.currentTarget as HTMLDivElement;
-          el.style.boxShadow = 'none';
-          el.style.transform = 'none';
-        }}
-      >
+      <div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '20px' }}>
           <span
             style={{
