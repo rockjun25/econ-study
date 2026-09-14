@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Geist Sans', 'SF Pro Display', 'Helvetica Neue', -apple-system, sans-serif;
+  --font-serif: 'Instrument Serif', 'Newsreader', 'Playfair Display', Georgia, serif;
+  --font-mono: 'Geist Mono', 'SF Mono', 'JetBrains Mono', monospace;
+
+  --color-canvas: #F7F6F3;
+  --color-surface: #FFFFFF;
+  --color-border: #EAEAEA;
+  --color-ink: #111111;
+  --color-muted: #787774;
+  --color-subtle: #F9F9F8;
+
+  --color-accent-blue-bg: #E1F3FE;
+  --color-accent-blue-text: #1F6C9F;
+  --color-accent-green-bg: #EDF3EC;
+  --color-accent-green-text: #346538;
+  --color-accent-yellow-bg: #FBF3DB;
+  --color-accent-yellow-text: #956400;
+  --color-accent-red-bg: #FDEBEC;
+  --color-accent-red-text: #9F2F2D;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  line-height: 1.6;
+}
+
+/* Entry animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fadeUp 600ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeUp 600ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
+}
+
+.animate-fade-up-delay-3 {
+  animation: fadeUp 600ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+}
