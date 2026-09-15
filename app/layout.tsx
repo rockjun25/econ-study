@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import Sidebar from '@/components/Sidebar';
+import BackButton from '@/components/BackButton';
 
 export const metadata: Metadata = {
   title: '경제학 스터디 대시보드',
@@ -17,6 +18,7 @@ export default function RootLayout({
       <body>
         <div style={{ display: 'flex', minHeight: '100vh', background: '#F7F6F3' }}>
           <Sidebar />
+          <BackButton />
           <main
             style={{
               flex: 1,

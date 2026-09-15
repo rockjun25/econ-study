@@ -99,23 +99,6 @@ export default async function CoursePage({ params }: Props) {
         />
       </div>
 
-      {/* No lecture notes notice for some courses */}
-      <div
-        style={{
-          marginTop: '32px',
-          padding: '16px 20px',
-          background: '#FFFFFF',
-          border: '1px solid #EAEAEA',
-          borderRadius: '8px',
-          fontSize: '13px',
-          color: '#787774',
-        }}
-      >
-        <strong style={{ color: '#111111' }}>강의 자료 업데이트 방법</strong>
-        <br />
-        wade-vault에 강의 파일을 추가하면 James에게 &ldquo;{course.name} 강의 자료 업데이트&rdquo;라고 말해주세요.
-        자동으로 핵심 개념 해설과 예상문제를 생성해서 반영합니다.
-      </div>
     </div>
   );
 }

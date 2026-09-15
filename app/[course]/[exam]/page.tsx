@@ -273,7 +273,7 @@ function PracticeTab({
             fontSize: '14px',
           }}
         >
-          강의 자료를 추가하면 예상문제가 자동 생성됩니다.
+          아직 준비 중입니다.
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -355,6 +355,22 @@ function PracticeTab({
                         >
                           {typeLabel[q.type]}
                         </span>
+                        {q.isLectureExercise && (
+                          <span
+                            style={{
+                              fontSize: '10px',
+                              fontWeight: 600,
+                              letterSpacing: '0.05em',
+                              textTransform: 'uppercase',
+                              padding: '2px 7px',
+                              borderRadius: '9999px',
+                              background: '#EDE9FE',
+                              color: '#5B21B6',
+                            }}
+                          >
+                            강의 수록
+                          </span>
+                        )}
                         {q.isLikely && (
                           <span
                             style={{

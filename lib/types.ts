@@ -10,6 +10,7 @@ export interface PracticeQuestion {
   type: 'concept' | 'calculation' | 'shortAnswer';
   difficulty: 'basic' | 'intermediate';
   isLikely?: boolean;
+  isLectureExercise?: boolean;
 }
 
 export interface Topic {

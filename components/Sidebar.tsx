@@ -1,11 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { courses } from '@/lib/courses';
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const canGoBack = pathname !== '/';
 
   return (
     <aside
@@ -29,27 +31,55 @@ export default function Sidebar() {
           borderBottom: '1px solid #EAEAEA',
         }}
       >
-        <div
-          style={{
-            fontSize: '11px',
-            fontWeight: 600,
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
-            color: '#787774',
-            marginBottom: '4px',
-          }}
-        >
-          2026년 2학기
-        </div>
-        <div
-          style={{
-            fontSize: '15px',
-            fontWeight: 600,
-            color: '#111111',
-            letterSpacing: '-0.01em',
-          }}
-        >
-          경제학 스터디
+        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
+          <div>
+            <div
+              style={{
+                fontSize: '11px',
+                fontWeight: 600,
+                letterSpacing: '0.08em',
+                textTransform: 'uppercase',
+                color: '#787774',
+                marginBottom: '4px',
+              }}
+            >
+              2026년 2학기
+            </div>
+            <div
+              style={{
+                fontSize: '15px',
+                fontWeight: 600,
+                color: '#111111',
+                letterSpacing: '-0.01em',
+              }}
+            >
+              경제학 스터디
+            </div>
+          </div>
+          {canGoBack && (
+            <button
+              onClick={() => router.back()}
+              title="뒤로가기"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                width: '28px',
+                height: '28px',
+                borderRadius: '6px',
+                border: '1px solid #EAEAEA',
+                background: '#FFFFFF',
+                cursor: 'pointer',
+                color: '#787774',
+                flexShrink: 0,
+                marginTop: '2px',
+              }}
+            >
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M9 2L4 7l5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          )}
         </div>
       </div>
 
