@@ -1,4 +1,5 @@
 import type { Course } from './types';
+import { micro2FinalData } from './micro2Final';
 
 export const courses: Course[] = [
   {
@@ -6,8 +7,8 @@ export const courses: Course[] = [
     name: '미시경제학2',
     nameShort: '미시2',
     code: '322070-2',
-    professor: '권오성',
-    gradeNote: 'A: 상위 20%, B: 50%, C: 80% — 상대평가 엄격',
+    professor: '김상겸',
+    gradeNote: 'A 40% 내외 / B 80% 내외 (MAX 적용)',
     color: '#E1F3FE',
     accent: '#1F6C9F',
     exams: {
@@ -219,92 +220,7 @@ export const courses: Course[] = [
           },
         ],
       },
-      final: {
-        week: 15,
-        weight: 40,
-        range: '8~14강 (후생경제학·시장실패)',
-        examType: '객관식 + 주관식',
-        topics: [
-          {
-            id: 'general-equilibrium',
-            title: '일반균형이론',
-            lectureRef: '8강',
-            concepts: [
-              {
-                title: '일반균형 vs 부분균형',
-                explanation: '부분균형은 한 시장만 따로 분석합니다. 반면 일반균형은 모든 시장이 동시에 균형을 이루는 상태를 봅니다. 예를 들어 쌀 가격이 오르면 국수 시장도 영향을 받죠. 일반균형은 이런 상호작용을 모두 고려합니다.',
-                keyPoints: [
-                  'Walras 법칙: n개 시장 중 n-1개가 균형이면 나머지 1개도 균형',
-                  '파레토 효율: 한 사람을 더 낫게 만들려면 반드시 다른 사람이 나빠지는 상태',
-                  '에지워스 박스: 두 소비자·두 재화 간 교환 가능 영역 시각화',
-                  '계약곡선: 파레토 효율적 배분의 집합',
-                ],
-              },
-            ],
-            practiceQuestions: [
-              {
-                question: '파레토 효율의 정의를 쓰고, 파레토 개선이 가능한 배분의 예를 드시오.',
-                answer: '파레토 효율: 어떤 사람도 손해 보지 않고는 다른 사람을 더 낫게 만들 수 없는 배분 상태. 파레토 개선 가능 예: A가 사과 10개, B가 사과 0개인데 A가 5개를 B에게 주면 B는 나아지고 A도 5개 여전히 남아 있어 B만 나아짐 → 파레토 개선.',
-                type: 'concept',
-                difficulty: 'basic',
-                isLikely: true,
-              },
-            ],
-          },
-          {
-            id: 'welfare-economics',
-            title: '후생경제학·사회후생함수',
-            lectureRef: '9~10강',
-            concepts: [
-              {
-                title: '후생경제학이란?',
-                explanation: '후생경제학은 "어떤 상태가 사회 전체에 더 좋은가"를 경제학적으로 따지는 분야입니다. 파이를 얼마나 크게 만드느냐(효율성)와 어떻게 나누느냐(형평성)를 동시에 고려합니다.',
-                keyPoints: [
-                  '후생의 측정: 소비자잉여 + 생산자잉여',
-                  '제1 후생경제학 정리: 완전경쟁 균형 = 파레토 효율',
-                  '제2 후생경제학 정리: 재분배 후 새로운 파레토 효율점 달성 가능',
-                  '사회후생함수: 개인 효용을 집계해 사회 전체 후생을 나타내는 함수',
-                ],
-              },
-            ],
-            practiceQuestions: [
-              {
-                question: '소비자잉여와 생산자잉여를 설명하고, 완전경쟁 시장에서 사회후생이 극대화되는 이유를 쓰시오.',
-                answer: '소비자잉여: 지불 의향가격 - 실제지불가격의 합. 생산자잉여: 실제수취가격 - 최소수락가격의 합. 완전경쟁에서 P=MC이면 모든 교환에서 이득이 실현되고 자중손실이 없어 사회후생이 극대화된다.',
-                type: 'concept',
-                difficulty: 'basic',
-                isLikely: true,
-              },
-            ],
-          },
-          {
-            id: 'market-failure',
-            title: '시장의 실패',
-            lectureRef: '12강',
-            concepts: [
-              {
-                title: '시장실패란? 왜 일어나나요?',
-                explanation: '시장이 자원을 효율적으로 배분하지 못하는 상황을 "시장실패"라고 합니다. 완전경쟁 조건이 깨질 때 발생합니다. 주요 원인은 4가지: 외부효과, 공공재, 정보비대칭, 자연독점입니다.',
-                keyPoints: [
-                  '외부효과: 거래 당사자가 아닌 제3자에게 비용·편익이 발생 (공장 연기 = 부정적 외부효과)',
-                  '공공재: 비배제성 + 비경합성 → 무임승차 문제 → 과소공급',
-                  '정보비대칭: 역선택(보험 역선택), 도덕적 해이',
-                  '정부 개입 근거: 피구세·보조금, 코즈 정리(협상), 공공 공급',
-                ],
-              },
-            ],
-            practiceQuestions: [
-              {
-                question: '부정적 외부효과가 있는 경우 사회적 최적 생산량이 시장균형보다 적은 이유를 설명하고, 피구세를 이용한 해결책을 설명하시오.',
-                answer: '부정적 외부효과 시 사회적비용(SMC) = 사적비용(PMC) + 외부비용 > PMC. 시장은 PMC만 고려하므로 SMC 교점보다 더 많이 생산. 피구세 = 외부비용만큼 부과하면 PMC + 세금 = SMC가 되어 사회적 최적 달성.',
-                type: 'shortAnswer',
-                difficulty: 'intermediate',
-                isLikely: true,
-              },
-            ],
-          },
-        ],
-      },
+      final: micro2FinalData,
     },
   },
 
@@ -706,7 +622,8 @@ export const courses: Course[] = [
       final: {
         week: 15,
         weight: 35,
-        range: '8~15주차',
+        range: '8~15주차 (세부 범위 공지 대기)',
+        examDate: '2026년 12월 15일(화) (시간·장소 공지 대기)',
         examType: 'T/F + 단답 + 서술형 주관식 (계산기 지참)',
         topics: [
           {
@@ -1019,8 +936,17 @@ export const courses: Course[] = [
       final: {
         week: 15,
         weight: 40,
-        range: '1~14주차 전범위',
-        examType: '객관식·주관식',
+        range: '교재 90쪽 BSC ~ 277쪽 재무관리 + eCampus 강의자료실 (최종 공지 예정)',
+        examDate: '2026년 12월 8일(화) 09:20~10:10 (총 50분)',
+        location: '상경관 211호',
+        examType: '4지선다 단수 객관식 20문제(각 2점, 40점 만점 / 보너스 2문제 가능)',
+        notices: [
+          '팀별 과제 PPT + 요약문서(한글/MS워드 10pt, 줄간격 160%, 1~2쪽 이내) 12월 1일(화) 23:59까지 Canvas 메시지함 제출 마감',
+          '지각 및 불출석 0점, 부정행위 및 의심행위 0점',
+          '핸드폰 전원 종료, 스마트안경/스마트링/소형카메라 등 일체 기기 반입 금지',
+          '입실 후 모자, 장갑, 코트, 패딩 등 두꺼운 겨울 의류 탈의하여 옆 의자 보관',
+          '10:10 종료 직후 10분 안에 사범관 208호로 이동하여 10:20까지 미시경제학2 입실 완료 필요',
+        ],
         topics: [
           {
             id: 'mgmt-basics',

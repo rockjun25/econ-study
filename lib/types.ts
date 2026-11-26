@@ -1,5 +1,6 @@
 export interface Concept {
   title: string;
+  analogy?: string;
   explanation: string;
   keyPoints: string[];
 }
@@ -11,6 +12,21 @@ export interface PracticeQuestion {
   difficulty: 'basic' | 'intermediate';
   isLikely?: boolean;
   isLectureExercise?: boolean;
+}
+
+export interface GlossaryItem {
+  term: string;
+  fullName: string;
+  easyMeaning: string;
+}
+
+export interface MultiChoiceQuestion {
+  id: string;
+  lecture: string;
+  question: string;
+  options: { key: string; text: string }[];
+  answers: string[];
+  trapNotes: string[];
 }
 
 export interface Topic {
@@ -26,6 +42,11 @@ export interface ExamContent {
   weight: number;
   range: string;
   examType?: string;
+  examDate?: string;
+  location?: string;
+  notices?: string[];
+  glossary?: GlossaryItem[];
+  multiChoiceQuiz?: MultiChoiceQuestion[];
   topics: Topic[];
 }
 
