@@ -883,6 +883,7 @@ export const courses: Course[] = [
         week: 15,
         weight: 40,
         range: '9~15주차 (은행·금융위기)',
+        examDate: '2026년 12월 10일(목) (시간·장소 공지 대기)',
         topics: [
           {
             id: 'banking',
