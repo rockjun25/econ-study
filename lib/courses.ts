@@ -511,6 +511,7 @@ export const courses: Course[] = [
         week: 15,
         weight: 45,
         range: '준실험적 방법론 (IV, RDD, DiD)',
+        examDate: '2026년 12월 14일(월) (시간·장소 공지 대기)',
         topics: [
           {
             id: 'iv-rdd-did',
