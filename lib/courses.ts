@@ -395,6 +395,7 @@ export const courses: Course[] = [
         week: 15,
         weight: 35,
         range: '6~15주차 (회귀분석)',
+        examDate: '2026년 12월 21일(월) (시간·장소 공지 대기)',
         examType: '주관식 (전자계산기 지참)',
         topics: [
           {
