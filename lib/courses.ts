@@ -434,7 +434,7 @@ export const courses: Course[] = [
     name: '정책평가방법론',
     nameShort: '정책평가',
     code: '322100-1',
-    professor: '이상의',
+    professor: '조승진',
     color: '#FBF3DB',
     accent: '#956400',
     exams: {
@@ -510,8 +510,16 @@ export const courses: Course[] = [
       final: {
         week: 15,
         weight: 45,
-        range: '준실험적 방법론 (IV, RDD, DiD)',
-        examDate: '2026년 12월 14일(월) (시간·장소 공지 대기)',
+        range: '3장~5장 (준실험적 방법론)',
+        examDate: '2026년 12월 14일(월) 18:00~19:15 (60~75분 예정)',
+        location: '상경관 504호',
+        examType: '계산기 사용 금지 (계산기 불필요)',
+        notices: [
+          '계산기 사용 금지 (계산기 사용이 불필요한 시험)',
+          '답안지 이중 수령 금지',
+          '시험 시간 이전에 협의되지 않은 대체 시험 불인정',
+          '시험 중 전자기기 전원이 켜져 있는 것이 확인될 경우 실제 사용 여부와 관계없이 즉시 F학점 처리 (세부 지침 시험 전 재공지 예정)',
+        ],
         topics: [
           {
             id: 'iv-rdd-did',
