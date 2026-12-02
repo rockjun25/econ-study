@@ -1,6 +1,7 @@
 import type { Course } from './types';
 import { micro2FinalData } from './micro2Final';
 import { managementFinalData } from './managementFinal';
+import { financeFinalData } from './financeFinal';
 
 export const courses: Course[] = [
   {
@@ -895,50 +896,7 @@ export const courses: Course[] = [
           },
         ],
       },
-      final: {
-        week: 15,
-        weight: 40,
-        range: '9~15주차 (은행·금융위기)',
-        examDate: '2026년 12월 10일(목) (시간·장소 공지 대기)',
-        topics: [
-          {
-            id: 'banking',
-            title: '은행의 활동과 금융위기',
-            lectureRef: '9~14강',
-            concepts: [
-              {
-                title: '은행은 어떻게 돈을 버나요?',
-                explanation: '은행은 예금자에게 낮은 이자를 주고 돈을 받아, 대출자에게 더 높은 이자를 받고 빌려줍니다. 이 예대마진이 수익의 기반입니다. 은행은 예금의 일부만 지급준비금으로 남기고 나머지를 대출합니다 (부분지급준비제도).',
-                keyPoints: [
-                  '부분지급준비제도: 예금의 일부만 보유, 나머지 대출 → 신용창조',
-                  '신용창조 배수 = 1/지급준비율',
-                  '뱅크런: 모든 예금자가 동시에 인출하면 은행 파산 가능',
-                  '예금자보호제도: 예금보험공사, 5천만원까지 보호',
-                ],
-              },
-              {
-                title: '금융위기는 왜 일어나나요?',
-                explanation: '금융위기는 금융시스템이 붕괴되어 실물경제까지 타격을 주는 상황입니다. 보통 과도한 레버리지(차입), 자산 거품, 정보비대칭으로 인한 시장 실패가 복합적으로 작용합니다.',
-                keyPoints: [
-                  '금융위기 원인: 자산 거품 → 붕괴 → 연쇄 부도 → 신용 경색',
-                  '전염 효과: 한 금융기관 붕괴가 시스템 전체로 확산',
-                  '2008년 글로벌 금융위기: 서브프라임 모기지 → 리먼 브라더스 파산',
-                  '정부 대응: 중앙은행 긴급 유동성 공급, 대형 금융기관 구제',
-                ],
-              },
-            ],
-            practiceQuestions: [
-              {
-                question: '부분지급준비제도 하에서 지급준비율이 10%일 때 신용창조 배수를 구하고, 최초 예금 1억원이 창출하는 총 예금을 계산하시오.',
-                answer: '신용창조 배수 = 1/0.10 = 10. 총 예금 = 1억원 × 10 = 10억원. 은행은 1억원을 받으면 9천만원을 대출 → 다른 은행에 9천만원 예금 → 8,100만원 대출 … 이 과정이 반복되어 결국 총 10억원의 예금이 창출된다.',
-                type: 'calculation',
-                difficulty: 'basic',
-                isLikely: true,
-              },
-            ],
-          },
-        ],
-      },
+      final: financeFinalData,
     },
   },
 
