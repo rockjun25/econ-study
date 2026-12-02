@@ -43,10 +43,20 @@ export default function ExamPage({ params }: Props) {
     });
   };
 
+  const isSingleChoiceQuiz = Boolean(
+    examContent.multiChoiceQuiz &&
+      examContent.multiChoiceQuiz.length > 0 &&
+      examContent.multiChoiceQuiz.every((q) => q.answers.length === 1)
+  );
+
   const tabs: { key: TabKey; label: string; show: boolean }[] = [
     { key: 'glossary', label: `약어 사전 (${examContent.glossary?.length ?? 0})`, show: hasGlossary },
     { key: 'concepts', label: '비유 · 풀이 레시피', show: true },
-    { key: 'quiz', label: `실전 복수정답 (${examContent.multiChoiceQuiz?.length ?? 0})`, show: hasQuiz },
+    {
+      key: 'quiz',
+      label: `${isSingleChoiceQuiz ? '실전 4지선다' : '실전 복수정답'} (${examContent.multiChoiceQuiz?.length ?? 0})`,
+      show: hasQuiz,
+    },
     { key: 'practice', label: '주관식 · 연습문제', show: true },
   ];
 
@@ -287,9 +297,15 @@ function MultiChoiceQuizTab({
   const [selected, setSelected] = useState<Record<string, string[]>>({});
   const [checked, setChecked] = useState<Record<string, boolean>>({});
 
+  const isSingleChoice = questions.every((q) => q.answers.length === 1);
+  const pointsPerQ = isSingleChoice ? 2 : 5;
+
   const toggleOption = (qId: string, optKey: string) => {
     if (checked[qId]) return;
     setSelected((prev) => {
+      if (isSingleChoice) {
+        return { ...prev, [qId]: [optKey] };
+      }
       const current = prev[qId] || [];
       const next = current.includes(optKey)
         ? current.filter((k) => k !== optKey)
@@ -332,11 +348,15 @@ function MultiChoiceQuizTab({
         }}
       >
         <div style={{ fontSize: '13px', color: '#444444' }}>
-          실제 시험과 동일하게 <strong>정답을 모두 정확히 골라야 5점</strong>이며 부분점수는 없습니다.
+          {isSingleChoice ? (
+            <>실제 시험과 동일한 <strong>4지선다 단수 객관식 (문항당 2점, 총 40점 만점)</strong>입니다.</>
+          ) : (
+            <>실제 시험과 동일하게 <strong>정답을 모두 정확히 골라야 5점</strong>이며 부분점수는 없습니다.</>
+          )}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <span style={{ fontSize: '14px', fontWeight: 700, color: '#111111' }}>
-            채점: {correctCount} / {checkedCount} ({correctCount * 5}점)
+            채점: {correctCount} / {checkedCount} ({correctCount * pointsPerQ}점)
           </span>
           <button
             onClick={resetAll}
@@ -392,7 +412,7 @@ function MultiChoiceQuizTab({
                     color: ok ? '#346538' : '#9F2F2D',
                   }}
                 >
-                  {ok ? '정답 (+5점)' : `오답 (0점 · 정답: ${q.answers.join(', ')})`}
+                  {ok ? `정답 (+${pointsPerQ}점)` : `오답 (0점 · 정답: ${q.answers.join(', ')})`}
                 </span>
               )}
             </div>
