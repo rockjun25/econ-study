@@ -635,7 +635,7 @@ export const courses: Course[] = [
         week: 15,
         weight: 35,
         range: '8~15주차 (세부 범위 공지 대기)',
-        examDate: '2026년 12월 15일(화) (시간·장소 공지 대기)',
+        examDate: '2026년 12월 15일(화) 15:00 (장소 공지 대기)',
         examType: 'T/F + 단답 + 서술형 주관식 (계산기 지참)',
         topics: [
           {
