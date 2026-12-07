@@ -16,7 +16,7 @@ export default function Sidebar() {
         left: 0,
         top: 0,
         bottom: 0,
-        width: '240px',
+        width: '264px',
         background: '#FFFFFF',
         borderRight: '1px solid #EAEAEA',
         display: 'flex',
@@ -146,8 +146,8 @@ export default function Sidebar() {
                 color: isActive ? '#111111' : '#555555',
                 background: isActive ? '#F7F6F3' : 'transparent',
                 fontWeight: isActive ? 600 : 400,
-                fontSize: '14px',
-                marginBottom: '2px',
+                fontSize: '15px',
+                marginBottom: '4px',
                 transition: 'background 150ms, color 150ms',
               }}
             >

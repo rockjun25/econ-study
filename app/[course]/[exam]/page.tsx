@@ -102,9 +102,9 @@ export default function ExamPage({ params }: Props) {
   const needsTopicSidebar = activeTab === 'concepts' || activeTab === 'practice';
 
   return (
-    <div style={{ maxWidth: '1040px' }}>
+    <div style={{ width: '100%' }}>
       {/* Breadcrumb */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '20px', fontSize: '13px', color: '#787774' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '20px', fontSize: '14px', color: '#787774' }}>
         <Link href="/" style={{ color: '#787774', textDecoration: 'none' }}>
           통합 일정
         </Link>
@@ -113,46 +113,46 @@ export default function ExamPage({ params }: Props) {
           {course.nameShort}
         </Link>
         <span style={{ color: '#D8D8D8' }}>/</span>
-        <span style={{ color: '#111111', fontWeight: 500 }}>{examLabel}</span>
+        <span style={{ color: '#111111', fontWeight: 600 }}>{examLabel}</span>
       </div>
 
       {/* Header */}
-      <div style={{ marginBottom: '24px' }}>
+      <div style={{ marginBottom: '28px' }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap' }}>
           <div>
-            <h1 style={{ fontSize: '26px', fontWeight: 700, letterSpacing: '-0.03em', color: '#111111', margin: '0 0 8px' }}>
+            <h1 style={{ fontSize: '32px', fontWeight: 700, letterSpacing: '-0.03em', color: '#111111', margin: '0 0 10px' }}>
               {course.name} {examLabel}
             </h1>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', fontSize: '13px', color: '#555555' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', fontSize: '14.5px', color: '#555555' }}>
               {examContent.examDate && (
-                <span style={{ background: '#FFFFFF', border: '1px solid #EAEAEA', padding: '3px 10px', borderRadius: '6px', fontWeight: 600, color: '#111111' }}>
+                <span style={{ background: '#FFFFFF', border: '1px solid #EAEAEA', padding: '5px 12px', borderRadius: '6px', fontWeight: 600, color: '#111111' }}>
                   일시: {examContent.examDate}
                 </span>
               )}
               {examContent.location && (
-                <span style={{ background: '#FDEBEC', border: '1px solid #F5C2C5', padding: '3px 10px', borderRadius: '6px', fontWeight: 600, color: '#9F2F2D' }}>
+                <span style={{ background: '#FDEBEC', border: '1px solid #F5C2C5', padding: '5px 12px', borderRadius: '6px', fontWeight: 600, color: '#9F2F2D' }}>
                   장소: {examContent.location}
                 </span>
               )}
             </div>
-            <p style={{ color: '#787774', fontSize: '13px', margin: '10px 0 0' }}>
+            <p style={{ color: '#666664', fontSize: '15px', margin: '12px 0 0' }}>
               범위: {examContent.range}
               {examContent.examType && ` · ${examContent.examType}`}
             </p>
           </div>
           <div
             style={{
-              padding: '8px 16px',
+              padding: '10px 20px',
               background: course.color,
-              borderRadius: '8px',
+              borderRadius: '10px',
               textAlign: 'center',
               flexShrink: 0,
             }}
           >
-            <div style={{ fontSize: '20px', fontWeight: 700, color: course.accent, letterSpacing: '-0.02em' }}>
+            <div style={{ fontSize: '24px', fontWeight: 700, color: course.accent, letterSpacing: '-0.02em' }}>
               {examContent.weight}%
             </div>
-            <div style={{ fontSize: '10px', color: course.accent, opacity: 0.75, fontWeight: 600 }}>
+            <div style={{ fontSize: '11px', color: course.accent, opacity: 0.8, fontWeight: 600 }}>
               성적 비중
             </div>
           </div>
@@ -192,20 +192,20 @@ export default function ExamPage({ params }: Props) {
       </div>
 
       {/* Main Tab switcher */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginBottom: '22px', background: '#FFFFFF', border: '1px solid #EAEAEA', borderRadius: '8px', padding: '4px', width: 'fit-content' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '26px', background: '#FFFFFF', border: '1px solid #EAEAEA', borderRadius: '10px', padding: '5px', width: 'fit-content' }}>
         {tabs.filter((t) => t.show).map((tab) => (
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
             style={{
-              padding: '7px 16px',
-              borderRadius: '6px',
+              padding: '9px 20px',
+              borderRadius: '7px',
               border: 'none',
               cursor: 'pointer',
-              fontSize: '13px',
+              fontSize: '14.5px',
               fontWeight: activeTab === tab.key ? 600 : 500,
               background: activeTab === tab.key ? '#111111' : 'transparent',
-              color: activeTab === tab.key ? '#FFFFFF' : '#787774',
+              color: activeTab === tab.key ? '#FFFFFF' : '#666664',
               transition: 'all 150ms',
             }}
           >
@@ -226,18 +226,18 @@ export default function ExamPage({ params }: Props) {
 
       {/* Concepts / Practice with Topic Sidebar */}
       {needsTopicSidebar && (
-        <div style={{ display: 'grid', gridTemplateColumns: '240px 1fr', gap: '24px', alignItems: 'start' }}>
-          <div style={{ background: '#FFFFFF', border: '1px solid #EAEAEA', borderRadius: '8px', overflow: 'hidden', position: 'sticky', top: '24px' }}>
-            <div style={{ padding: '12px 14px', borderBottom: '1px solid #EAEAEA' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11px', fontWeight: 600, color: '#787774', marginBottom: '6px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '300px 1fr', gap: '32px', alignItems: 'start' }}>
+          <div style={{ background: '#FFFFFF', border: '1px solid #EAEAEA', borderRadius: '10px', overflow: 'hidden', position: 'sticky', top: '24px' }}>
+            <div style={{ padding: '14px 16px', borderBottom: '1px solid #EAEAEA' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12.5px', fontWeight: 600, color: '#666664', marginBottom: '8px' }}>
                 <span>단원 목록</span>
                 <span style={{ color: course.accent }}>{doneCount}/{examContent.topics.length} ({progressPct}%)</span>
               </div>
-              <div style={{ height: '5px', background: '#F0F0F0', borderRadius: '9999px', overflow: 'hidden' }}>
+              <div style={{ height: '6px', background: '#F0F0F0', borderRadius: '9999px', overflow: 'hidden' }}>
                 <div style={{ width: `${progressPct}%`, height: '100%', background: course.accent, transition: 'width 200ms' }} />
               </div>
             </div>
-            <div style={{ maxHeight: 'calc(100vh - 200px)', overflowY: 'auto' }}>
+            <div style={{ maxHeight: 'calc(100vh - 180px)', overflowY: 'auto' }}>
               {examContent.topics.map((topic) => {
                 const isActive = currentTopic?.id === topic.id;
                 const isDone = doneTopics.includes(topic.id);
@@ -251,22 +251,22 @@ export default function ExamPage({ params }: Props) {
                     style={{
                       display: 'flex',
                       alignItems: 'flex-start',
-                      gap: '8px',
+                      gap: '10px',
                       width: '100%',
                       textAlign: 'left',
-                      padding: '10px 12px',
+                      padding: '12px 14px',
                       background: isActive ? course.color : 'transparent',
                       border: 'none',
                       borderBottom: '1px solid #EAEAEA',
                       cursor: 'pointer',
-                      fontSize: '12.5px',
+                      fontSize: '14px',
                       fontWeight: isActive ? 600 : 400,
-                      color: isActive ? course.accent : isDone ? '#999999' : '#333333',
+                      color: isActive ? course.accent : isDone ? '#999999' : '#222222',
                       transition: 'background 150ms',
-                      lineHeight: 1.4,
+                      lineHeight: 1.45,
                     }}
                   >
-                    <span style={{ fontSize: '12px', marginTop: '1px', flexShrink: 0 }}>
+                    <span style={{ fontSize: '13px', marginTop: '1px', flexShrink: 0 }}>
                       {isDone ? '✓' : '○'}
                     </span>
                     <span>
@@ -274,7 +274,7 @@ export default function ExamPage({ params }: Props) {
                         {topic.title}
                       </span>
                       {topic.lectureRef && (
-                        <span style={{ display: 'block', fontSize: '10.5px', color: isActive ? course.accent : '#ABABAB', fontWeight: 400, marginTop: '2px' }}>
+                        <span style={{ display: 'block', fontSize: '11.5px', color: isActive ? course.accent : '#999999', fontWeight: 400, marginTop: '2px' }}>
                           {topic.lectureRef}
                         </span>
                       )}
@@ -378,42 +378,46 @@ export default function ExamPage({ params }: Props) {
 function GlossaryTab({ items, accentColor, accentText }: { items: GlossaryItem[]; accentColor: string; accentText: string }) {
   return (
     <div className="animate-fade-up">
-      <div style={{ marginBottom: '14px', fontSize: '13px', color: '#555555' }}>
-        공부 시작 전 20분 동안 영어 약어와 기호를 일상 한국어 뜻으로 먼저 익히세요.
+      <div style={{ marginBottom: '16px', fontSize: '15px', color: '#555555' }}>
+        공부 시작 전 영어 약어와 기호를 일상 한국어 뜻으로 먼저 익히세요. (와이드 2열 보기)
       </div>
-      <div style={{ background: '#FFFFFF', border: '1px solid #EAEAEA', borderRadius: '10px', overflow: 'hidden' }}>
-        {items.map((item, i) => (
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(600px, 1fr))', gap: '12px' }}>
+        {items.map((item) => (
           <div
             key={item.term}
             style={{
+              background: '#FFFFFF',
+              border: '1px solid #EAEAEA',
+              borderRadius: '10px',
               display: 'grid',
-              gridTemplateColumns: '110px 210px 1fr',
-              gap: '14px',
-              padding: '14px 18px',
-              borderBottom: i === items.length - 1 ? 'none' : '1px solid #F0F0F0',
-              alignItems: 'center',
+              gridTemplateColumns: '125px 1fr',
+              gap: '16px',
+              padding: '16px 20px',
+              alignItems: 'start',
             }}
           >
             <span
               style={{
                 fontFamily: 'var(--font-mono)',
-                fontSize: '13px',
+                fontSize: '14px',
                 fontWeight: 700,
                 background: accentColor,
                 color: accentText,
-                padding: '4px 8px',
+                padding: '6px 10px',
                 borderRadius: '6px',
                 textAlign: 'center',
               }}
             >
               {item.term}
             </span>
-            <span style={{ fontSize: '12px', color: '#787774', fontWeight: 500 }}>
-              {item.fullName}
-            </span>
-            <span style={{ fontSize: '13.5px', color: '#222222', lineHeight: 1.6 }}>
-              {item.easyMeaning}
-            </span>
+            <div>
+              <div style={{ fontSize: '12.5px', color: '#787774', fontWeight: 600, marginBottom: '4px' }}>
+                {item.fullName}
+              </div>
+              <div style={{ fontSize: '15px', color: '#1F1F1F', lineHeight: 1.65 }}>
+                {item.easyMeaning}
+              </div>
+            </div>
           </div>
         ))}
       </div>
@@ -512,6 +516,7 @@ function MultiChoiceQuizTab({
         </div>
       </div>
 
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(600px, 1fr))', gap: '18px', alignItems: 'start' }}>
       {questions.map((q, idx) => {
         const picked = selected[q.id] || [];
         const isDone = Boolean(checked[q.id]);
@@ -553,11 +558,11 @@ function MultiChoiceQuizTab({
               )}
             </div>
 
-            <div style={{ fontSize: '14.5px', fontWeight: 600, color: '#111111', marginBottom: '14px', lineHeight: 1.5 }}>
+            <div style={{ fontSize: '16px', fontWeight: 600, color: '#111111', marginBottom: '14px', lineHeight: 1.6 }}>
               {q.question}
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '14px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '9px', marginBottom: '16px' }}>
               {q.options.map((opt) => {
                 const isPicked = picked.includes(opt.key);
                 const isAns = q.answers.includes(opt.key);
@@ -584,14 +589,14 @@ function MultiChoiceQuizTab({
                       gap: '10px',
                       width: '100%',
                       textAlign: 'left',
-                      padding: '10px 12px',
+                      padding: '11px 14px',
                       borderRadius: '8px',
                       border: `1px solid ${border}`,
                       background: bg,
                       cursor: isDone ? 'default' : 'pointer',
-                      fontSize: '13.5px',
+                      fontSize: '14.5px',
                       color: '#222222',
-                      lineHeight: 1.5,
+                      lineHeight: 1.55,
                     }}
                   >
                     <span style={{ fontWeight: 700, fontFamily: 'var(--font-mono)', minWidth: '18px' }}>
@@ -631,14 +636,15 @@ function MultiChoiceQuizTab({
           </div>
         );
       })}
+      </div>
     </div>
   );
 }
 
 function ConceptsTab({ topic, accentColor, accentText }: { topic: Topic; accentColor: string; accentText: string }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-      <h2 style={{ fontSize: '18px', fontWeight: 700, letterSpacing: '-0.02em', color: '#111111', margin: 0 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', maxWidth: '1120px' }}>
+      <h2 style={{ fontSize: '23px', fontWeight: 700, letterSpacing: '-0.02em', color: '#111111', margin: 0 }}>
         {topic.title}
       </h2>
       {topic.concepts.map((concept, i) => (
@@ -647,18 +653,18 @@ function ConceptsTab({ topic, accentColor, accentText }: { topic: Topic; accentC
           style={{
             background: '#FFFFFF',
             border: '1px solid #EAEAEA',
-            borderRadius: '10px',
-            padding: '24px',
+            borderRadius: '12px',
+            padding: '30px 34px',
             animationDelay: `${i * 60}ms`,
           }}
           className="animate-fade-up"
         >
           <h3
             style={{
-              fontSize: '16px',
+              fontSize: '19px',
               fontWeight: 700,
               color: '#111111',
-              margin: '0 0 12px',
+              margin: '0 0 14px',
               letterSpacing: '-0.01em',
             }}
           >
@@ -670,15 +676,15 @@ function ConceptsTab({ topic, accentColor, accentText }: { topic: Topic; accentC
               style={{
                 background: '#FBF3DB',
                 border: '1px solid #F0DFA8',
-                borderRadius: '8px',
-                padding: '12px 16px',
-                marginBottom: '14px',
+                borderRadius: '10px',
+                padding: '16px 20px',
+                marginBottom: '18px',
               }}
             >
-              <div style={{ fontSize: '11px', fontWeight: 700, color: '#956400', marginBottom: '4px' }}>
+              <div style={{ fontSize: '12.5px', fontWeight: 700, color: '#956400', marginBottom: '6px' }}>
                 쉬운 비유 (이게 뭔지)
               </div>
-              <div style={{ fontSize: '13.5px', color: '#5A3E00', lineHeight: 1.65 }}>
+              <div style={{ fontSize: '15.5px', color: '#5A3E00', lineHeight: 1.8 }}>
                 {concept.analogy}
               </div>
             </div>
@@ -686,10 +692,10 @@ function ConceptsTab({ topic, accentColor, accentText }: { topic: Topic; accentC
 
           <p
             style={{
-              fontSize: '14px',
-              color: '#444444',
-              margin: '0 0 16px',
-              lineHeight: 1.7,
+              fontSize: '16px',
+              color: '#333333',
+              margin: '0 0 20px',
+              lineHeight: 1.8,
             }}
           >
             {concept.explanation}
@@ -697,24 +703,24 @@ function ConceptsTab({ topic, accentColor, accentText }: { topic: Topic; accentC
           <div
             style={{
               background: accentColor,
-              borderRadius: '8px',
-              padding: '14px 16px',
+              borderRadius: '10px',
+              padding: '18px 22px',
             }}
           >
             <div
               style={{
-                fontSize: '11px',
+                fontSize: '12.5px',
                 fontWeight: 700,
                 letterSpacing: '0.04em',
                 color: accentText,
-                marginBottom: '8px',
+                marginBottom: '10px',
               }}
             >
               고정 풀이 레시피 및 핵심 공식
             </div>
-            <ul style={{ margin: 0, padding: '0 0 0 18px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+            <ul style={{ margin: 0, padding: '0 0 0 20px', display: 'flex', flexDirection: 'column', gap: '9px' }}>
               {concept.keyPoints.map((point, j) => (
-                <li key={j} style={{ fontSize: '13.5px', color: accentText, lineHeight: 1.55 }}>
+                <li key={j} style={{ fontSize: '15.5px', color: accentText, lineHeight: 1.7 }}>
                   {point}
                 </li>
               ))}

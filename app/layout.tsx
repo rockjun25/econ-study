@@ -22,12 +22,14 @@ export default function RootLayout({
           <main
             style={{
               flex: 1,
-              marginLeft: '240px',
-              padding: '40px 48px',
-              maxWidth: 'calc(100vw - 240px)',
+              marginLeft: '264px',
+              padding: '44px 56px 72px',
+              maxWidth: 'calc(100vw - 264px)',
             }}
           >
-            {children}
+            <div style={{ maxWidth: '1680px', margin: '0 auto' }}>
+              {children}
+            </div>
           </main>
         </div>
       </body>
