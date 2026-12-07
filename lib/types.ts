@@ -1,6 +1,7 @@
 export interface Concept {
   title: string;
   analogy?: string;
+  diagramId?: string;
   explanation: string;
   keyPoints: string[];
 }

@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getCourse, getExamContent } from '@/lib/courses';
 import type { Topic, GlossaryItem, MultiChoiceQuestion } from '@/lib/types';
+import EconDiagram from '@/components/EconDiagrams';
 
 interface Props {
   params: Promise<{ course: string; exam: string }>;
@@ -689,6 +690,8 @@ function ConceptsTab({ topic, accentColor, accentText }: { topic: Topic; accentC
               </div>
             </div>
           )}
+
+          {concept.diagramId && <EconDiagram id={concept.diagramId} />}
 
           <p
             style={{
