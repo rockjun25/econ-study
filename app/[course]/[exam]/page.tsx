@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, use } from 'react';
+import { useState, useEffect, use } from 'react';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getCourse, getExamContent } from '@/lib/courses';
@@ -24,15 +24,54 @@ export default function ExamPage({ params }: Props) {
   const hasGlossary = Boolean(examContent.glossary && examContent.glossary.length > 0);
   const hasQuiz = Boolean(examContent.multiChoiceQuiz && examContent.multiChoiceQuiz.length > 0);
 
-  const [activeTab, setActiveTab] = useState<TabKey>(hasGlossary ? 'glossary' : 'concepts');
+  const [activeTab, setActiveTab] = useState<TabKey>(hasGlossary ? 'concepts' : 'concepts');
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
   const [expandedQs, setExpandedQs] = useState<Set<string>>(new Set());
   const [showNotices, setShowNotices] = useState<boolean>(false);
+  const [doneTopics, setDoneTopics] = useState<string[]>([]);
+
+  const storageKey = `econ-study-done-${courseId}-${examKey}`;
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      try {
+        const saved = localStorage.getItem(storageKey);
+        if (saved) setDoneTopics(JSON.parse(saved));
+      } catch {
+        // ignore
+      }
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [storageKey]);
+
+  const toggleDoneTopic = (topicId: string) => {
+    setDoneTopics((prev) => {
+      const next = prev.includes(topicId)
+        ? prev.filter((id) => id !== topicId)
+        : [...prev, topicId];
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
 
   const examLabel = examKey === 'midterm' ? '중간고사' : '기말고사';
-  const currentTopic = selectedTopic
-    ? examContent.topics.find((t) => t.id === selectedTopic)
-    : examContent.topics[0];
+  const currentTopicIndex = selectedTopic
+    ? Math.max(0, examContent.topics.findIndex((t) => t.id === selectedTopic))
+    : 0;
+  const currentTopic = examContent.topics[currentTopicIndex];
+  const prevTopic = currentTopicIndex > 0 ? examContent.topics[currentTopicIndex - 1] : null;
+  const nextTopic =
+    currentTopicIndex < examContent.topics.length - 1
+      ? examContent.topics[currentTopicIndex + 1]
+      : null;
+
+  const doneCount = examContent.topics.filter((t) => doneTopics.includes(t.id)).length;
+  const progressPct = examContent.topics.length
+    ? Math.round((doneCount / examContent.topics.length) * 100)
+    : 0;
 
   const toggleQ = (id: string) => {
     setExpandedQs((prev) => {
@@ -187,47 +226,144 @@ export default function ExamPage({ params }: Props) {
 
       {/* Concepts / Practice with Topic Sidebar */}
       {needsTopicSidebar && (
-        <div style={{ display: 'grid', gridTemplateColumns: '220px 1fr', gap: '24px', alignItems: 'start' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '240px 1fr', gap: '24px', alignItems: 'start' }}>
           <div style={{ background: '#FFFFFF', border: '1px solid #EAEAEA', borderRadius: '8px', overflow: 'hidden', position: 'sticky', top: '24px' }}>
-            <div style={{ padding: '12px 14px', borderBottom: '1px solid #EAEAEA', fontSize: '11px', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#787774' }}>
-              단원별 레시피
+            <div style={{ padding: '12px 14px', borderBottom: '1px solid #EAEAEA' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11px', fontWeight: 600, color: '#787774', marginBottom: '6px' }}>
+                <span>단원 목록</span>
+                <span style={{ color: course.accent }}>{doneCount}/{examContent.topics.length} ({progressPct}%)</span>
+              </div>
+              <div style={{ height: '5px', background: '#F0F0F0', borderRadius: '9999px', overflow: 'hidden' }}>
+                <div style={{ width: `${progressPct}%`, height: '100%', background: course.accent, transition: 'width 200ms' }} />
+              </div>
             </div>
-            {examContent.topics.map((topic) => {
-              const isActive = currentTopic?.id === topic.id;
-              return (
-                <button
-                  key={topic.id}
-                  onClick={() => setSelectedTopic(topic.id)}
-                  style={{
-                    display: 'block',
-                    width: '100%',
-                    textAlign: 'left',
-                    padding: '10px 14px',
-                    background: isActive ? course.color : 'transparent',
-                    border: 'none',
-                    borderBottom: '1px solid #EAEAEA',
-                    cursor: 'pointer',
-                    fontSize: '13px',
-                    fontWeight: isActive ? 600 : 400,
-                    color: isActive ? course.accent : '#444444',
-                    transition: 'background 150ms',
-                    lineHeight: 1.4,
-                  }}
-                >
-                  {topic.title}
-                  {topic.lectureRef && (
-                    <span style={{ display: 'block', fontSize: '11px', color: isActive ? course.accent : '#ABABAB', fontWeight: 400, marginTop: '2px' }}>
-                      {topic.lectureRef}
+            <div style={{ maxHeight: 'calc(100vh - 200px)', overflowY: 'auto' }}>
+              {examContent.topics.map((topic) => {
+                const isActive = currentTopic?.id === topic.id;
+                const isDone = doneTopics.includes(topic.id);
+                return (
+                  <button
+                    key={topic.id}
+                    onClick={() => {
+                      setSelectedTopic(topic.id);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: '8px',
+                      width: '100%',
+                      textAlign: 'left',
+                      padding: '10px 12px',
+                      background: isActive ? course.color : 'transparent',
+                      border: 'none',
+                      borderBottom: '1px solid #EAEAEA',
+                      cursor: 'pointer',
+                      fontSize: '12.5px',
+                      fontWeight: isActive ? 600 : 400,
+                      color: isActive ? course.accent : isDone ? '#999999' : '#333333',
+                      transition: 'background 150ms',
+                      lineHeight: 1.4,
+                    }}
+                  >
+                    <span style={{ fontSize: '12px', marginTop: '1px', flexShrink: 0 }}>
+                      {isDone ? '✓' : '○'}
                     </span>
-                  )}
-                </button>
-              );
-            })}
+                    <span>
+                      <span style={{ textDecoration: isDone && !isActive ? 'line-through' : 'none' }}>
+                        {topic.title}
+                      </span>
+                      {topic.lectureRef && (
+                        <span style={{ display: 'block', fontSize: '10.5px', color: isActive ? course.accent : '#ABABAB', fontWeight: 400, marginTop: '2px' }}>
+                          {topic.lectureRef}
+                        </span>
+                      )}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <div>
             {currentTopic && activeTab === 'concepts' && (
-              <ConceptsTab topic={currentTopic} accentColor={course.color} accentText={course.accent} />
+              <>
+                <ConceptsTab topic={currentTopic} accentColor={course.color} accentText={course.accent} />
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: '10px',
+                    marginTop: '20px',
+                    padding: '14px 18px',
+                    background: '#FFFFFF',
+                    border: '1px solid #EAEAEA',
+                    borderRadius: '10px',
+                    flexWrap: 'wrap',
+                  }}
+                >
+                  <button
+                    onClick={() => {
+                      if (prevTopic) {
+                        setSelectedTopic(prevTopic.id);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }
+                    }}
+                    disabled={!prevTopic}
+                    style={{
+                      padding: '8px 14px',
+                      borderRadius: '6px',
+                      border: '1px solid #EAEAEA',
+                      background: prevTopic ? '#FFFFFF' : '#F7F6F3',
+                      color: prevTopic ? '#111111' : '#BBBBBB',
+                      fontSize: '13px',
+                      fontWeight: 500,
+                      cursor: prevTopic ? 'pointer' : 'not-allowed',
+                    }}
+                  >
+                    ← 이전 단원
+                  </button>
+
+                  <button
+                    onClick={() => toggleDoneTopic(currentTopic.id)}
+                    style={{
+                      padding: '8px 16px',
+                      borderRadius: '6px',
+                      border: 'none',
+                      background: doneTopics.includes(currentTopic.id) ? '#346538' : course.color,
+                      color: doneTopics.includes(currentTopic.id) ? '#FFFFFF' : course.accent,
+                      fontSize: '13px',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {doneTopics.includes(currentTopic.id) ? '✓ 학습 완료됨 (취소)' : '이 단원 완료 체크'}
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      if (nextTopic) {
+                        setSelectedTopic(nextTopic.id);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }
+                    }}
+                    disabled={!nextTopic}
+                    style={{
+                      padding: '8px 14px',
+                      borderRadius: '6px',
+                      border: 'none',
+                      background: nextTopic ? '#111111' : '#E5E5E5',
+                      color: nextTopic ? '#FFFFFF' : '#999999',
+                      fontSize: '13px',
+                      fontWeight: 600,
+                      cursor: nextTopic ? 'pointer' : 'not-allowed',
+                    }}
+                  >
+                    다음 단원 →
+                  </button>
+                </div>
+              </>
             )}
             {currentTopic && activeTab === 'practice' && (
               <PracticeTab topic={currentTopic} expandedQs={expandedQs} onToggle={toggleQ} />
