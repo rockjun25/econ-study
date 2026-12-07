@@ -698,7 +698,8 @@ function ConceptsTab({ topic, accentColor, accentText }: { topic: Topic; accentC
               fontSize: '16px',
               color: '#333333',
               margin: '0 0 20px',
-              lineHeight: 1.8,
+              lineHeight: 1.85,
+              whiteSpace: 'pre-line',
             }}
           >
             {concept.explanation}
