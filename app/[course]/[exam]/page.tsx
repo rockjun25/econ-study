@@ -24,8 +24,11 @@ export default function ExamPage({ params }: Props) {
 
   const hasGlossary = Boolean(examContent.glossary && examContent.glossary.length > 0);
   const hasQuiz = Boolean(examContent.multiChoiceQuiz && examContent.multiChoiceQuiz.length > 0);
+  const hasNumberedStudy = Boolean(
+    examContent.multiChoiceQuiz && examContent.multiChoiceQuiz.some((q) => q.conceptDetail)
+  );
 
-  const [activeTab, setActiveTab] = useState<TabKey>(hasGlossary ? 'concepts' : 'concepts');
+  const [activeTab, setActiveTab] = useState<TabKey>(hasNumberedStudy ? 'quiz' : 'concepts');
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
   const [expandedQs, setExpandedQs] = useState<Set<string>>(new Set());
   const [showNotices, setShowNotices] = useState<boolean>(false);
@@ -90,13 +93,15 @@ export default function ExamPage({ params }: Props) {
   );
 
   const tabs: { key: TabKey; label: string; show: boolean }[] = [
-    { key: 'glossary', label: `약어 사전 (${examContent.glossary?.length ?? 0})`, show: hasGlossary },
-    { key: 'concepts', label: '비유 · 풀이 레시피', show: true },
     {
       key: 'quiz',
-      label: `${isSingleChoiceQuiz ? '실전 4지선다' : '실전 복수정답'} (${examContent.multiChoiceQuiz?.length ?? 0})`,
+      label: hasNumberedStudy
+        ? `번호별 문제 · 개념 · 해설 (${examContent.multiChoiceQuiz?.length ?? 0})`
+        : `${isSingleChoiceQuiz ? '실전 4지선다' : '실전 복수정답'} (${examContent.multiChoiceQuiz?.length ?? 0})`,
       show: hasQuiz,
     },
+    { key: 'glossary', label: `약어 사전 (${examContent.glossary?.length ?? 0})`, show: hasGlossary },
+    { key: 'concepts', label: hasNumberedStudy ? '계산 공식 요약' : '비유 · 풀이 레시피', show: true },
     { key: 'practice', label: '주관식 · 연습문제', show: true },
   ];
 
@@ -222,7 +227,12 @@ export default function ExamPage({ params }: Props) {
 
       {/* Interactive Multi-Choice Quiz Tab */}
       {activeTab === 'quiz' && examContent.multiChoiceQuiz && (
-        <MultiChoiceQuizTab questions={examContent.multiChoiceQuiz} accentColor={course.color} accentText={course.accent} />
+        <MultiChoiceQuizTab
+          questions={examContent.multiChoiceQuiz}
+          accentColor={course.color}
+          accentText={course.accent}
+          examTypeLabel={examContent.examType}
+        />
       )}
 
       {/* Concepts / Practice with Topic Sidebar */}
@@ -430,11 +440,15 @@ function MultiChoiceQuizTab({
   questions,
   accentColor,
   accentText,
+  examTypeLabel,
 }: {
   questions: MultiChoiceQuestion[];
   accentColor: string;
   accentText: string;
+  examTypeLabel?: string;
 }) {
+  const hasConceptDetails = questions.some((q) => q.conceptDetail);
+  const [studyMode, setStudyMode] = useState<boolean>(hasConceptDetails);
   const [selected, setSelected] = useState<Record<string, string[]>>({});
   const [checked, setChecked] = useState<Record<string, boolean>>({});
 
@@ -442,7 +456,7 @@ function MultiChoiceQuizTab({
   const pointsPerQ = isSingleChoice ? 2 : 5;
 
   const toggleOption = (qId: string, optKey: string) => {
-    if (checked[qId]) return;
+    if (studyMode || checked[qId]) return;
     setSelected((prev) => {
       if (isSingleChoice) {
         return { ...prev, [qId]: [optKey] };
@@ -473,8 +487,14 @@ function MultiChoiceQuizTab({
   const checkedCount = questions.filter((q) => checked[q.id]).length;
   const correctCount = questions.filter((q) => checked[q.id] && isCorrect(q)).length;
 
+  const scrollToQuestion = (id: string) => {
+    const el = document.getElementById(`quiz-card-${id}`);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
-    <div className="animate-fade-up" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+    <div className="animate-fade-up" style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+      {/* Top Bar */}
       <div
         style={{
           display: 'flex',
@@ -483,160 +503,330 @@ function MultiChoiceQuizTab({
           background: '#FFFFFF',
           border: '1px solid #EAEAEA',
           borderRadius: '10px',
-          padding: '14px 18px',
+          padding: '14px 20px',
           flexWrap: 'wrap',
           gap: '12px',
         }}
       >
-        <div style={{ fontSize: '13px', color: '#444444' }}>
-          {isSingleChoice ? (
-            <>실제 시험과 동일한 <strong>4지선다 단수 객관식 (문항당 2점, 총 40점 만점)</strong>입니다.</>
+        <div style={{ fontSize: '14px', color: '#444444' }}>
+          {hasConceptDetails ? (
+            <>
+              <strong>{examTypeLabel || '번호별 예상문제'}</strong> — 각 번호마다 문제 샘플 아래에 <strong>개념 설명 + 문제 해설</strong>이 바로 이어집니다.
+            </>
+          ) : isSingleChoice ? (
+            <>실제 시험과 동일한 <strong>{examTypeLabel || '4지선다 단수 객관식 (문항당 2점, 총 40점 만점)'}</strong>입니다.</>
           ) : (
             <>실제 시험과 동일하게 <strong>정답을 모두 정확히 골라야 5점</strong>이며 부분점수는 없습니다.</>
           )}
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <span style={{ fontSize: '14px', fontWeight: 700, color: '#111111' }}>
-            채점: {correctCount} / {checkedCount} ({correctCount * pointsPerQ}점)
-          </span>
-          <button
-            onClick={resetAll}
-            style={{
-              padding: '5px 12px',
-              borderRadius: '6px',
-              border: '1px solid #EAEAEA',
-              background: '#F7F6F3',
-              fontSize: '12px',
-              fontWeight: 600,
-              cursor: 'pointer',
-              color: '#555555',
-            }}
-          >
-            전체 초기화
-          </button>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+          {hasConceptDetails && (
+            <div style={{ display: 'flex', background: '#F3F3F1', borderRadius: '8px', padding: '3px', gap: '3px' }}>
+              <button
+                onClick={() => setStudyMode(true)}
+                style={{
+                  padding: '6px 13px',
+                  borderRadius: '6px',
+                  border: 'none',
+                  background: studyMode ? '#111111' : 'transparent',
+                  color: studyMode ? '#FFFFFF' : '#555555',
+                  fontSize: '13px',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                }}
+              >
+                해설 바로 보기
+              </button>
+              <button
+                onClick={() => setStudyMode(false)}
+                style={{
+                  padding: '6px 13px',
+                  borderRadius: '6px',
+                  border: 'none',
+                  background: !studyMode ? '#111111' : 'transparent',
+                  color: !studyMode ? '#FFFFFF' : '#555555',
+                  fontSize: '13px',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                }}
+              >
+                셀프 테스트
+              </button>
+            </div>
+          )}
+
+          {!studyMode && (
+            <>
+              <span style={{ fontSize: '14px', fontWeight: 700, color: '#111111' }}>
+                채점: {correctCount} / {checkedCount}
+                {!hasConceptDetails ? ` (${correctCount * pointsPerQ}점)` : ''}
+              </span>
+              <button
+                onClick={resetAll}
+                style={{
+                  padding: '6px 12px',
+                  borderRadius: '6px',
+                  border: '1px solid #EAEAEA',
+                  background: '#F7F6F3',
+                  fontSize: '12.5px',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  color: '#555555',
+                }}
+              >
+                전체 초기화
+              </button>
+            </>
+          )}
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(600px, 1fr))', gap: '18px', alignItems: 'start' }}>
-      {questions.map((q, idx) => {
-        const picked = selected[q.id] || [];
-        const isDone = Boolean(checked[q.id]);
-        const ok = isDone && isCorrect(q);
-
-        return (
+      {/* Main Content Layout */}
+      <div
+        style={
+          hasConceptDetails
+            ? { display: 'grid', gridTemplateColumns: '260px 1fr', gap: '28px', alignItems: 'start' }
+            : { display: 'block' }
+        }
+      >
+        {/* Quick Jump Sidebar for Numbered Study */}
+        {hasConceptDetails && (
           <div
-            key={q.id}
             style={{
               background: '#FFFFFF',
-              border: isDone ? (ok ? '1px solid #346538' : '1px solid #9F2F2D') : '1px solid #EAEAEA',
+              border: '1px solid #EAEAEA',
               borderRadius: '10px',
-              padding: '20px 22px',
+              overflow: 'hidden',
+              position: 'sticky',
+              top: '20px',
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-              <span
-                style={{
-                  fontSize: '11px',
-                  fontWeight: 600,
-                  padding: '2px 8px',
-                  borderRadius: '9999px',
-                  background: accentColor,
-                  color: accentText,
-                }}
-              >
-                Q{idx + 1} · {q.lecture}
-              </span>
-              {isDone && (
-                <span
+            <div style={{ padding: '12px 14px', borderBottom: '1px solid #EAEAEA', fontSize: '12.5px', fontWeight: 700, color: '#666664' }}>
+              번호별 빠른 이동 ({questions.length}문항)
+            </div>
+            <div style={{ maxHeight: 'calc(100vh - 140px)', overflowY: 'auto' }}>
+              {questions.map((q) => (
+                <button
+                  key={q.id}
+                  onClick={() => scrollToQuestion(q.id)}
                   style={{
-                    fontSize: '12px',
-                    fontWeight: 700,
-                    color: ok ? '#346538' : '#9F2F2D',
+                    display: 'block',
+                    width: '100%',
+                    textAlign: 'left',
+                    padding: '9px 14px',
+                    background: 'transparent',
+                    border: 'none',
+                    borderBottom: '1px solid #F3F3F1',
+                    cursor: 'pointer',
+                    fontSize: '13px',
+                    color: '#333333',
+                    lineHeight: 1.4,
                   }}
                 >
-                  {ok ? `정답 (+${pointsPerQ}점)` : `오답 (0점 · 정답: ${q.answers.join(', ')})`}
-                </span>
-              )}
+                  {q.lecture}
+                </button>
+              ))}
             </div>
+          </div>
+        )}
 
-            <div style={{ fontSize: '16px', fontWeight: 600, color: '#111111', marginBottom: '14px', lineHeight: 1.6 }}>
-              {q.question}
-            </div>
+        {/* Cards List */}
+        <div
+          style={
+            hasConceptDetails
+              ? { display: 'flex', flexDirection: 'column', gap: '24px', maxWidth: '1060px' }
+              : { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(600px, 1fr))', gap: '18px', alignItems: 'start' }
+          }
+        >
+          {questions.map((q, idx) => {
+            const picked = selected[q.id] || [];
+            const isDone = Boolean(checked[q.id]);
+            const ok = isDone && isCorrect(q);
+            const showAnswer = studyMode || isDone;
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '9px', marginBottom: '16px' }}>
-              {q.options.map((opt) => {
-                const isPicked = picked.includes(opt.key);
-                const isAns = q.answers.includes(opt.key);
-                let bg = '#F9F9F8';
-                let border = '#EAEAEA';
-                if (!isDone && isPicked) {
-                  bg = accentColor;
-                  border = accentText;
-                } else if (isDone && isAns) {
-                  bg = '#EDF3EC';
-                  border = '#346538';
-                } else if (isDone && isPicked && !isAns) {
-                  bg = '#FDEBEC';
-                  border = '#9F2F2D';
-                }
-
-                return (
-                  <button
-                    key={opt.key}
-                    onClick={() => toggleOption(q.id, opt.key)}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'flex-start',
-                      gap: '10px',
-                      width: '100%',
-                      textAlign: 'left',
-                      padding: '11px 14px',
-                      borderRadius: '8px',
-                      border: `1px solid ${border}`,
-                      background: bg,
-                      cursor: isDone ? 'default' : 'pointer',
-                      fontSize: '14.5px',
-                      color: '#222222',
-                      lineHeight: 1.55,
-                    }}
-                  >
-                    <span style={{ fontWeight: 700, fontFamily: 'var(--font-mono)', minWidth: '18px' }}>
-                      {opt.key}.
-                    </span>
-                    <span style={{ flex: 1 }}>{opt.text}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {!isDone ? (
-              <button
-                onClick={() => checkOne(q.id)}
-                disabled={picked.length === 0}
+            return (
+              <div
+                id={`quiz-card-${q.id}`}
+                key={q.id}
                 style={{
-                  padding: '8px 16px',
-                  borderRadius: '6px',
-                  border: 'none',
-                  background: picked.length === 0 ? '#E5E5E5' : '#111111',
-                  color: picked.length === 0 ? '#999999' : '#FFFFFF',
-                  fontSize: '13px',
-                  fontWeight: 600,
-                  cursor: picked.length === 0 ? 'not-allowed' : 'pointer',
+                  background: '#FFFFFF',
+                  border: !studyMode && isDone ? (ok ? '1px solid #346538' : '1px solid #9F2F2D') : '1px solid #EAEAEA',
+                  borderRadius: '12px',
+                  padding: hasConceptDetails ? '26px 30px' : '20px 22px',
+                  scrollMarginTop: '20px',
                 }}
               >
-                채점하기
-              </button>
-            ) : (
-              <div style={{ background: '#F7F6F3', borderRadius: '8px', padding: '12px 14px', fontSize: '13px', color: '#333333', lineHeight: 1.6 }}>
-                <div style={{ fontWeight: 700, marginBottom: '4px', color: '#111111' }}>함정 선지 1줄 해설</div>
-                {q.trapNotes.map((note, ni) => (
-                  <div key={ni}>• {note}</div>
-                ))}
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap', gap: '8px' }}>
+                  <span
+                    style={{
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      padding: '4px 11px',
+                      borderRadius: '9999px',
+                      background: accentColor,
+                      color: accentText,
+                    }}
+                  >
+                    {hasConceptDetails ? q.lecture : `Q${idx + 1} · ${q.lecture}`}
+                  </span>
+
+                  {studyMode && (
+                    <span
+                      style={{
+                        fontSize: '12.5px',
+                        fontWeight: 700,
+                        padding: '3px 10px',
+                        borderRadius: '6px',
+                        background: '#EDF3EC',
+                        color: '#2B5B30',
+                      }}
+                    >
+                      정답: {q.answers.map((a) => a.toUpperCase()).join(', ')}
+                    </span>
+                  )}
+
+                  {!studyMode && isDone && (
+                    <span
+                      style={{
+                        fontSize: '12.5px',
+                        fontWeight: 700,
+                        color: ok ? '#346538' : '#9F2F2D',
+                      }}
+                    >
+                      {ok
+                        ? hasConceptDetails
+                          ? '정답입니다!'
+                          : `정답 (+${pointsPerQ}점)`
+                        : `오답 (정답: ${q.answers.map((a) => a.toUpperCase()).join(', ')})`}
+                    </span>
+                  )}
+                </div>
+
+                <div style={{ fontSize: hasConceptDetails ? '17.5px' : '16px', fontWeight: 700, color: '#111111', marginBottom: '16px', lineHeight: 1.65 }}>
+                  {q.question}
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '9px', marginBottom: '18px' }}>
+                  {q.options.map((opt) => {
+                    const isPicked = picked.includes(opt.key);
+                    const isAns = q.answers.includes(opt.key);
+                    let bg = '#F9F9F8';
+                    let border = '#EAEAEA';
+                    if (showAnswer && isAns) {
+                      bg = '#EDF3EC';
+                      border = '#346538';
+                    } else if (!studyMode && !isDone && isPicked) {
+                      bg = accentColor;
+                      border = accentText;
+                    } else if (!studyMode && isDone && isPicked && !isAns) {
+                      bg = '#FDEBEC';
+                      border = '#9F2F2D';
+                    }
+
+                    return (
+                      <button
+                        key={opt.key}
+                        onClick={() => toggleOption(q.id, opt.key)}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'flex-start',
+                          gap: '10px',
+                          width: '100%',
+                          textAlign: 'left',
+                          padding: '12px 15px',
+                          borderRadius: '8px',
+                          border: `1px solid ${border}`,
+                          background: bg,
+                          cursor: studyMode || isDone ? 'default' : 'pointer',
+                          fontSize: '15px',
+                          color: '#222222',
+                          lineHeight: 1.6,
+                        }}
+                      >
+                        <span style={{ fontWeight: 700, fontFamily: 'var(--font-mono)', minWidth: '20px', color: showAnswer && isAns ? '#2B5B30' : '#444444' }}>
+                          {opt.key}.
+                        </span>
+                        <span style={{ flex: 1, fontWeight: showAnswer && isAns ? 600 : 400 }}>{opt.text}</span>
+                        {showAnswer && isAns && (
+                          <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#2B5B30', flexShrink: 0, marginTop: '2px' }}>
+                            정답
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {!studyMode && !isDone && (
+                  <button
+                    onClick={() => checkOne(q.id)}
+                    disabled={picked.length === 0}
+                    style={{
+                      padding: '9px 18px',
+                      borderRadius: '7px',
+                      border: 'none',
+                      background: picked.length === 0 ? '#E5E5E5' : '#111111',
+                      color: picked.length === 0 ? '#999999' : '#FFFFFF',
+                      fontSize: '13.5px',
+                      fontWeight: 600,
+                      cursor: picked.length === 0 ? 'not-allowed' : 'pointer',
+                    }}
+                  >
+                    채점하고 해설 보기
+                  </button>
+                )}
+
+                {showAnswer && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginTop: '6px' }}>
+                    {q.conceptDetail && (
+                      <div
+                        style={{
+                          background: '#FFFDF5',
+                          border: '1px solid #EFE3B8',
+                          borderRadius: '10px',
+                          padding: '18px 22px',
+                        }}
+                      >
+                        <div style={{ fontSize: '13px', fontWeight: 700, color: '#8A5A00', marginBottom: '8px' }}>
+                          개념 설명 (이 번호에서 꼭 알아야 할 핵심 원리)
+                        </div>
+                        <div style={{ fontSize: '15px', color: '#3B2F14', lineHeight: 1.85, whiteSpace: 'pre-line' }}>
+                          {q.conceptDetail}
+                        </div>
+                      </div>
+                    )}
+
+                    {q.solutionDetail ? (
+                      <div
+                        style={{
+                          background: '#F6F9F6',
+                          border: '1px solid #D6E4D7',
+                          borderRadius: '10px',
+                          padding: '18px 22px',
+                        }}
+                      >
+                        <div style={{ fontSize: '13px', fontWeight: 700, color: '#2B5B30', marginBottom: '8px' }}>
+                          문제 해설 (정답 풀이 및 오답 선지 분석)
+                        </div>
+                        <div style={{ fontSize: '15px', color: '#253526', lineHeight: 1.85, whiteSpace: 'pre-line' }}>
+                          {q.solutionDetail}
+                        </div>
+                      </div>
+                    ) : (
+                      <div style={{ background: '#F7F6F3', borderRadius: '8px', padding: '12px 14px', fontSize: '13.5px', color: '#333333', lineHeight: 1.65 }}>
+                        <div style={{ fontWeight: 700, marginBottom: '4px', color: '#111111' }}>함정 선지 1줄 해설</div>
+                        {q.trapNotes.map((note, ni) => (
+                          <div key={ni}>• {note}</div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-        );
-      })}
+            );
+          })}
+        </div>
       </div>
     </div>
   );

@@ -28,6 +28,8 @@ export interface MultiChoiceQuestion {
   options: { key: string; text: string }[];
   answers: string[];
   trapNotes: string[];
+  conceptDetail?: string;
+  solutionDetail?: string;
 }
 
 export interface Topic {
