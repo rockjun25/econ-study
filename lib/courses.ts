@@ -2,6 +2,9 @@ import type { Course } from './types';
 import { micro2FinalData } from './micro2Final';
 import { managementFinalData } from './managementFinal';
 import { financeFinalData } from './financeFinal';
+import { policyFinalData } from './policyFinal';
+import { koreanEconFinalData } from './koreanEconFinal';
+import { econometricsFinalData } from './econometricsFinal';
 
 export const courses: Course[] = [
   {
@@ -393,48 +396,7 @@ export const courses: Course[] = [
           },
         ],
       },
-      final: {
-        week: 15,
-        weight: 35,
-        range: '7장(표본분포 전체), 8장(모분산 신뢰구간), 9장(분산 가설검정), 10장(두 모집단 비교 전체), 11장(일원ANOVA 작성·풀이 / 이원ANOVA 해석만), 13~14장(단순·다중회귀 전체)',
-        examDate: '2026년 12월 21일(월) (시간·장소 공지 대기)',
-        examType: '주관식 (전자계산기 지참)',
-        notices: [
-          '7장 표본분포 전체(317~333p)',
-          '8장 추정: 모분산의 신뢰구간 추정(379~381p)만 / 9장 가설검정: 정규모집단 분산 가설검정(420~422p)만',
-          '10장 두 모집단 간 비교 전체(445~467p)',
-          '11장 분산분석(490~509p): 일원분산분석은 표 작성·풀이 모두, 이원분산분석은 작성된 표 해석만 출제',
-          '13장 단순회귀분석 전체(562~597p) + 14장 다중회귀분석 전체(629~658p)',
-        ],
-        topics: [
-          {
-            id: 'ols-regression',
-            title: '단순·다중 회귀분석 (OLS)',
-            lectureRef: '6~10강',
-            concepts: [
-              {
-                title: 'OLS 회귀분석이란?',
-                explanation: 'OLS(최소제곱법)는 실제 데이터 점들과 회귀선 사이의 오차(잔차)를 제곱해서 더한 값을 최소화하는 방법으로 기울기와 절편을 추정합니다. 경제학에서 가장 기본적이고 중요한 추정 방법입니다.',
-                keyPoints: [
-                  '단순회귀: Ŷ = β̂₀ + β̂₁X, β̂₁ = Σ(Xᵢ-X̄)(Yᵢ-Ȳ)/Σ(Xᵢ-X̄)²',
-                  'OLS 가정(가우스-마코프): 선형성, 무작위 표본, 완전다중공선성 없음, E(u|X)=0, 분산동일(Var(u|X)=σ²)',
-                  'R²: 모형의 설명력 (0~1, 클수록 좋음)',
-                  '가정 충족 시 OLS = BLUE (최량선형불편추정량)',
-                ],
-              },
-            ],
-            practiceQuestions: [
-              {
-                question: '단순회귀모형 Y = β₀ + β₁X + u에서 OLS 추정량 β̂₁의 공식을 쓰고 의미를 설명하시오.',
-                answer: 'β̂₁ = Σ(Xᵢ-X̄)(Yᵢ-Ȳ)/Σ(Xᵢ-X̄)² = Cov(X,Y)/Var(X). X가 1단위 증가할 때 Y가 평균적으로 β̂₁만큼 변한다는 의미. X와 Y 사이의 표준화된 공분산으로, X의 변동이 Y를 얼마나 설명하는지 나타낸다.',
-                type: 'concept',
-                difficulty: 'intermediate',
-                isLikely: true,
-              },
-            ],
-          },
-        ],
-      },
+      final: econometricsFinalData,
     },
   },
 
@@ -516,56 +478,7 @@ export const courses: Course[] = [
           },
         ],
       },
-      final: {
-        week: 15,
-        weight: 45,
-        range: '3장~5장 (준실험적 방법론)',
-        examDate: '2026년 12월 14일(월) 18:00~19:15 (60~75분 예정)',
-        location: '상경관 504호',
-        examType: '계산기 사용 금지 (계산기 불필요)',
-        notices: [
-          '계산기 사용 금지 (계산기 사용이 불필요한 시험)',
-          '답안지 이중 수령 금지',
-          '시험 시간 이전에 협의되지 않은 대체 시험 불인정',
-          '시험 중 전자기기 전원이 켜져 있는 것이 확인될 경우 실제 사용 여부와 관계없이 즉시 F학점 처리 (세부 지침 시험 전 재공지 예정)',
-        ],
-        topics: [
-          {
-            id: 'iv-rdd-did',
-            title: '도구변수·회귀불연속·이중차분',
-            lectureRef: '중반부',
-            concepts: [
-              {
-                title: '무작위실험(RCT)이 왜 최고인가요?',
-                explanation: '처치를 무작위로 배정하면 처치군과 통제군이 처치 이외에 모든 면에서 평균적으로 동일해집니다. 그래서 두 집단 차이가 순수하게 처치 효과가 됩니다. 임상시험이 대표적 예시입니다.',
-                keyPoints: [
-                  'RCT(무작위대조시험): 무작위 배정 → 내생성 문제 해결',
-                  '단점: 비용, 윤리적 문제, 현실 적용의 어려움',
-                  '→ 현실에서는 준실험적 방법(IV, RDD, DiD)으로 대체',
-                ],
-              },
-              {
-                title: '이중차분법(DiD)이란?',
-                explanation: '처치 전후 변화를 처치군과 통제군 각각에서 계산한 뒤, 그 차이를 비교합니다. 두 집단의 공통된 시간 추세를 빼내서 순수 처치 효과를 추출합니다.',
-                keyPoints: [
-                  'DiD = (처치 후 처치군 - 처치 전 처치군) - (처치 후 통제군 - 처치 전 통제군)',
-                  '병행 추세 가정: 처치 없었다면 두 집단이 같은 추세로 움직였을 것',
-                  'Card & Krueger(1994): 최저임금 인상 연구의 고전적 DiD 예시',
-                ],
-              },
-            ],
-            practiceQuestions: [
-              {
-                question: '이중차분(DiD) 추정량의 공식을 쓰고, 병행추세 가정이 필요한 이유를 설명하시오.',
-                answer: 'DiD = (Ȳ₁₁ - Ȳ₁₀) - (Ȳ₀₁ - Ȳ₀₀). 처치군 전후 변화 - 통제군 전후 변화. 병행추세 가정이 없으면 통제군의 변화가 처치군의 "처치 없는 반사실"을 대표하지 못한다. 가정이 깨지면 DiD가 처치 효과를 과소/과대추정한다.',
-                type: 'concept',
-                difficulty: 'intermediate',
-                isLikely: true,
-              },
-            ],
-          },
-        ],
-      },
+      final: policyFinalData,
     },
   },
 
@@ -759,73 +672,7 @@ export const courses: Course[] = [
           },
         ],
       },
-      final: {
-        week: 15,
-        weight: 40,
-        range: '중간시험 이후 강의내용',
-        examDate: '2026년 12월 15일(화) 12:00~14:00 (보강날짜 요일 주의)',
-        location: '사범관 313호 (현 강의실)',
-        examType: '주관식 서술형 (주제 설명 또는 논평, 3~4문제)',
-        notices: [
-          '명절휴강으로 행정 보강날짜에 실시되므로 요일과 날짜(12월 15일 화요일) 주의',
-          '주어진 주제에 대해 설명하거나 논평하는 주관식 서술형 3~4문제 출제',
-          '같은 날(12/15) 환경경제학 기말고사도 예정되어 있으니 시간 중복 여부 확인 필요',
-        ],
-        topics: [
-          {
-            id: 'post-crisis',
-            title: '외환위기 이후 ~ 2008 금융위기',
-            lectureRef: '9강',
-            concepts: [
-              {
-                title: '외환위기 이후 구조 개혁',
-                explanation: '외환위기 이후 한국 경제는 급격한 구조 개혁을 겪었습니다. 재벌 구조조정, 금융 개혁, 노동 시장 유연화가 동시에 진행되었고, IT 산업이 새로운 성장 동력으로 떠올랐습니다.',
-                keyPoints: [
-                  'Big Deal: 재벌 간 업종 교환으로 핵심 역량 집중',
-                  '외국인 투자 확대: 자본 시장 자유화',
-                  'IT 버블과 닷컴 호황(1999~2000)',
-                  '2008 글로벌 금융위기: 수출 감소, 원화 급락, 빠른 V자 회복',
-                ],
-              },
-            ],
-            practiceQuestions: [
-              {
-                question: '외환위기 이후 한국이 빠르게 경제를 회복할 수 있었던 요인들을 설명하시오.',
-                answer: '①강도 높은 구조조정으로 부실 기업·금융기관 정리, ②IT 산업 성장과 수출 회복, ③외환보유액 빠른 증가, ④사회적 합의 하의 금 모으기 운동 등 국민 협조. IMF 조건 이행과 함께 1999~2000년 고성장으로 빠르게 위기를 탈출했다.',
-                type: 'shortAnswer',
-                difficulty: 'basic',
-                isLikely: false,
-              },
-            ],
-          },
-          {
-            id: 'industries',
-            title: '산업별 분석 (제조·IT·금융)',
-            lectureRef: '10~14강',
-            concepts: [
-              {
-                title: '한국 제조업의 특징',
-                explanation: '한국은 중화학공업→전자→반도체·자동차로 산업 고도화를 이뤘습니다. 삼성, 현대, LG 같은 재벌 대기업이 수출을 주도하는 구조입니다.',
-                keyPoints: [
-                  '반도체: 메모리 반도체 세계 1위 (삼성, SK하이닉스)',
-                  '자동차: 현대·기아, 완성차 + 부품 생태계',
-                  '조선: 세계 최대 수준, 고부가 선종 위주',
-                  '과제: 중국 추격, 탄소중립 전환, 첨단 제조업 전환',
-                ],
-              },
-            ],
-            practiceQuestions: [
-              {
-                question: '한국 IT 산업이 1990년대 이후 급성장한 배경을 설명하시오.',
-                answer: '①정부의 전략적 인프라 투자: 초고속 인터넷망 조기 구축, ②외환위기 후 새로운 성장 동력 필요성, ③높은 교육 수준과 기술 인력 공급, ④네이버·카카오 등 인터넷 기업 성장, ⑤삼성·LG의 IT 기기 제조 역량. 2000년대 초 IT 강국 이미지 정착.',
-                type: 'shortAnswer',
-                difficulty: 'basic',
-                isLikely: false,
-              },
-            ],
-          },
-        ],
-      },
+      final: koreanEconFinalData,
     },
   },
 
