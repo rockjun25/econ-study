@@ -47,11 +47,11 @@ export default function Home() {
         }}
       >
         <div style={{ fontSize: '14px', fontWeight: 700, color: '#9F2F2D', marginBottom: '6px' }}>
-          다음 시험: 12/10(목) 18:00~19:00 금융경제학 (상경관 504호)
+          내일(12/14 월) 18:00~19:15 정책평가방법론 (상경관 504호)
         </div>
         <div style={{ fontSize: '15px', color: '#7A201E', lineHeight: 1.75 }}>
-          1. <strong>총 26문제 (1점 22문제 + 2점 계산 4문제 = 30점)</strong>: 번호별 출제 주제가 모두 공개되어 있어, 01~26번 문제 샘플 + 하단 개념설명·해설만 정독하면 바로 고득점 가능합니다.<br />
-          2. <strong>시험 규정</strong>: 모든 전자기기 사용 금지(부정행위 시 F), 문제지와 답안지 모두 이름 작성 후 한꺼번에 제출.
+          1. <strong>주관식 장문 서술형 5~6문제 (A4 5/6 여백, Ch 3 IV · Ch 4 RDD · Ch 5 DID)</strong>: 4종 스텝바이스텝 그래프 + 수식 유도 + 5단 만점 답안 템플릿 반영 완료.<br />
+          2. <strong>시험 규정</strong>: 계산기 사용 금지, 전자기기 전원이 켜져 있으면 사용 여부와 무관하게 즉시 F학점 처리.
         </div>
       </div>
 

@@ -113,6 +113,90 @@ const STEP_CONFIG: Record<string, { title: string; steps: StepMeta[] }> = {
       },
     ],
   },
+  iv_dag: {
+    title: '도구변수(IV) 인과경로 DAG & 3대 가정 (4단계)',
+    steps: [
+      {
+        label: '1단계: 내생성 문제 (Cov(X, u) ≠ 0)',
+        desc: '우리가 알고 싶은 건 처치 X가 결과 Y에 미치는 인과효과(β1)입니다. 그런데 숨은 혼란변수 U(가계소득, 개인 능력 등)가 X와 Y 모두에 화살표를 쏘고 있어 단순 OLS는 편향됩니다.',
+      },
+      {
+        label: '2단계: 도구변수 Z 투입 (관련성: α1 ≠ 0)',
+        desc: '외부에서 깨끗하게 X를 흔들어주는 도구변수 Z(입학 추첨, 징병 추첨, 쌍둥이 출산 등)를 도입합니다. Z → X 화살표가 강하게 존재해야 합니다(1단계 관련성, F ≥ 10).',
+      },
+      {
+        label: '3단계: 외생성 & 배제제약 (빨간 X 두 개 필수!)',
+        desc: '① 외생성: 숨은 요인 U와 Z 사이에 연결이 없어야 합니다(Cov(Z, u) = 0). ② 배제제약: Z에서 Y로 직접 가는 화살표가 없어야 합니다(오직 Z → X → Y 단일 경로!).',
+      },
+      {
+        label: '4단계: 2SLS & LATE 완성',
+        desc: '1단계에서 Z로 예측한 X̂만 2단계에 넣으면 Cov(X̂, u) = 0이 되어 내생성이 사라집니다. 이진 IV에서는 LATE = 축약형(ρ) ÷ 1단계(ϕ)로 순응자(Compliers)의 인과효과를 식별합니다.',
+      },
+    ],
+  },
+  sharp_rdd: {
+    title: 'Sharp RD (MLDA 21세 점프) & 대역폭·비선형 주의 (4단계)',
+    steps: [
+      {
+        label: '1단계: 할당변수(나이 a)와 컷오프(a0 = 21)',
+        desc: '가로축은 연속적인 할당변수(나이 a), 세로축은 결과변수(사망률 Ma)입니다. 만 21세 생일(a0 = 21)에 세로 점선(컷오프)을 긋습니다. 왼쪽은 Da = 0, 오른쪽은 Da = 1입니다.',
+      },
+      {
+        label: '2단계: 21세 미만 통제함수 & 반사실 연장',
+        desc: '21세 미만(Da = 0) 구간의 추세선 Ma = α + γ(a - a0)를 긋습니다. 만약 21세에 합법 음주가 허용되지 않았다면, 이 선은 컷오프 지점에서 부드럽게 이어졌을 것입니다(연속성 가정).',
+      },
+      {
+        label: '3단계: 컷오프 불연속 점프(ρ) & 기울기 변화(δ)',
+        desc: '21세 이상(Da = 1) 구간에서 선이 위로 확 뛰어오릅니다! 컷오프(a = a0)에서의 수직 점프 크기가 바로 인과효과 ρ입니다. 상호작용항 δ[(a-a0)Da]를 넣으면 양쪽 기울기도 다르게 그릴 수 있습니다.',
+      },
+      {
+        label: '4단계: 대역폭(b) 구간 & 비선형 오해(Panel C) 주의',
+        desc: '컷오프 양옆 [a0 - b, a0 + b] 구간(연노랑 음영)이 대역폭입니다. 좁히면 편향↓·분산↑, 넓히면 분산↓·편향↑! 또한 오른쪽 미니 그림처럼 원래 비선형 곡선인데 점프로 착각하지 않도록 다항식·좁은 대역폭 점검이 필수입니다.',
+      },
+    ],
+  },
+  fuzzy_rdd: {
+    title: 'Sharp RD vs Fuzzy RD (처치확률 점프 = IV) (4단계)',
+    steps: [
+      {
+        label: '1단계: Sharp RD — 처치확률 0 → 1 완벽 점프',
+        desc: '왼쪽 그림처럼 Sharp RD에서는 할당변수 X가 컷오프 c를 넘는 순간 처치확률 P(D=1|X)가 0에서 1로 100% 수직 점프합니다(예: 만 21세 음주 허용, 50점 이상 무조건 장학금).',
+      },
+      {
+        label: '2단계: Fuzzy RD — 처치확률 일부 점프 (불완전 순응)',
+        desc: '오른쪽 그림처럼 Fuzzy RD에서는 컷오프 아래에서도 일부 처치를 받고(0.2), 위에서도 일부 거부(0.7)하여 처치확률이 0→1이 아니라 π1 = 0.5만큼만 불연속 점프합니다(예: 엘리트 고교 BLS 합격).',
+      },
+      {
+        label: '3단계: 컷오프 1(X ≥ c)을 도구변수(IV)로 사용',
+        desc: 'Fuzzy RD에서는 컷오프 통과 여부 1(X ≥ c)이 실제 처치 D를 밀어 올리는 도구변수(IV) 역할을 합니다. 1단계에서 D의 점프(π1)를 구하고, 축약형에서 결과 Y의 점프(ρ)를 구합니다.',
+      },
+      {
+        label: '4단계: Fuzzy RD = 2SLS (LATE 공식)',
+        desc: '최종 인과효과 τ = (Y의 컷오프 점프 ρ) ÷ (D의 컷오프 점프 π1)이며, 2SLS 추정치와 정확히 일치합니다. 식별 대상은 컷오프 주변의 순응자(Compliers)에 대한 LATE입니다.',
+      },
+    ],
+  },
+  did_parallel: {
+    title: '이중차분법(DID) 평행추세 · 반사실 점선 & 추정량 (4단계)',
+    steps: [
+      {
+        label: '1단계: 가로축 시간(Pre → Post)과 정책 시점',
+        desc: '가로축은 시간(t: 처치 전 1929~1930 → 처치 후 1931), 세로축은 결과변수(은행 수 Y)입니다. 세로 점선이 애틀랜타 연준(6지구)이 구제금융을 시작한 처치 시점입니다.',
+      },
+      {
+        label: '2단계: 통제군(8지구) 추세 & 처치군(6지구) 사전 평행추세',
+        desc: '파란 실선은 통제군(8지구: C_pre → C_post), 빨간 실선의 왼쪽 구간은 처치군(6지구)의 사전 추세입니다. 처치 전(1929~1930)에 두 선이 나란히 움직이는 것이 "사전 평행추세"입니다.',
+      },
+      {
+        label: '3단계: 평행추세 가정 → 반사실(Counterfactual) 점선',
+        desc: '만약 6지구가 구제금융을 안 했다면 통제군(8지구)과 똑같은 기울기로 떨어졌을 것입니다! 이 가상의 회색 점선이 T_counterfactual = T_pre + (C_post - C_pre)입니다.',
+      },
+      {
+        label: '4단계: DID 추정량 δ_DD = β3 (수직 화살표!)',
+        desc: '실제 관측된 처치군 결과(T_post)와 반사실 점선(T_counterfactual) 사이의 수직 간격이 순수 인과효과 δ_DD = (T_post - T_pre) - (C_post - C_pre) = β3입니다! 시험지에 이 점선과 화살표를 그리면 만점입니다.',
+      },
+    ],
+  },
 };
 
 export default function EconDiagram({ id }: { id: string }) {
@@ -189,6 +273,10 @@ export default function EconDiagram({ id }: { id: string }) {
         {id === 'swf' && <SwfDiagram step={step} />}
         {id === 'hicks' && <HicksDiagram step={step} />}
         {id === 'lorenz' && <LorenzDiagram step={step} />}
+        {id === 'iv_dag' && <IvDagDiagram step={step} />}
+        {id === 'sharp_rdd' && <SharpRddDiagram step={step} />}
+        {id === 'fuzzy_rdd' && <FuzzyRddDiagram step={step} />}
+        {id === 'did_parallel' && <DidParallelDiagram step={step} />}
       </div>
 
       {/* Prev / Next step controls */}
@@ -507,6 +595,255 @@ function LorenzDiagram({ step }: { step: number }) {
         <g>
           <path d="M 80 235 Q 250 200, 290 25" fill="none" stroke="#9F2F2D" strokeWidth={step === 3 ? 3.8 : 3} />
           <text x="192" y="182" fontSize="12.5" fontWeight="700" fill="#9F2F2D">로렌츠 곡선</text>
+        </g>
+      )}
+    </svg>
+  );
+}
+
+
+function IvDagDiagram({ step }: { step: number }) {
+  return (
+    <svg viewBox="0 0 600 280" style={{ width: '100%', maxWidth: '640px', height: 'auto', display: 'block', margin: '0 auto' }}>
+      <defs>
+        <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#222222" />
+        </marker>
+        <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F6C9F" />
+        </marker>
+        <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#9F2F2D" />
+        </marker>
+      </defs>
+
+      {/* Step 1: X -> Y and Confounder U */}
+      <rect x="230" y="145" width="90" height="44" rx="8" fill="#F7F6F3" stroke="#222222" strokeWidth="2" />
+      <text x="275" y="172" textAnchor="middle" fontSize="14" fontWeight="700" fill="#111111">처치 X (D)</text>
+
+      <rect x="440" y="145" width="90" height="44" rx="8" fill="#F7F6F3" stroke="#222222" strokeWidth="2" />
+      <text x="485" y="172" textAnchor="middle" fontSize="14" fontWeight="700" fill="#111111">결과 Y</text>
+
+      <line x1="320" y1="167" x2="436" y2="167" stroke="#222222" strokeWidth="2.5" markerEnd="url(#arrDark)" />
+      <text x="378" y="158" textAnchor="middle" fontSize="13" fontWeight="700" fill="#111111">β1 (인과효과)</text>
+
+      {/* Confounder U */}
+      <ellipse cx="380" cy="52" rx="75" ry="26" fill="#FDEBEC" stroke="#9F2F2D" strokeWidth="2" strokeDasharray="5 3" />
+      <text x="380" y="49" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#9F2F2D">숨은 요인 U (오차항)</text>
+      <text x="380" y="65" textAnchor="middle" fontSize="11" fill="#9F2F2D">소득·능력 (Cov(X,u)≠0)</text>
+      <line x1="340" y1="76" x2="285" y2="142" stroke="#9F2F2D" strokeWidth="2" strokeDasharray="4 3" markerEnd="url(#arrRed)" />
+      <line x1="420" y1="76" x2="475" y2="142" stroke="#9F2F2D" strokeWidth="2" strokeDasharray="4 3" markerEnd="url(#arrRed)" />
+
+      {/* Step 2: Instrument Z -> X */}
+      {step >= 2 && (
+        <g>
+          <rect x="28" y="145" width="102" height="44" rx="8" fill="#E1F3FE" stroke="#1F6C9F" strokeWidth="2.5" />
+          <text x="79" y="172" textAnchor="middle" fontSize="14" fontWeight="700" fill="#1F6C9F">도구변수 Z</text>
+          <line x1="130" y1="167" x2="225" y2="167" stroke="#1F6C9F" strokeWidth="3" markerEnd="url(#arrBlue)" />
+          <text x="178" y="156" textAnchor="middle" fontSize="12" fontWeight="700" fill="#1F6C9F">관련성 (α1≠0)</text>
+          <text x="178" y="185" textAnchor="middle" fontSize="11" fill="#1F6C9F">1단계 ϕ (F≥10)</text>
+        </g>
+      )}
+
+      {/* Step 3: Exogeneity & Exclusion Restriction */}
+      {step >= 3 && (
+        <g>
+          {/* U -/- Z */}
+          <path d="M 305 52 Q 160 52, 85 142" fill="none" stroke="#9F2F2D" strokeWidth="1.8" strokeDasharray="4 4" />
+          <circle cx="170" cy="78" r="11" fill="#FFFFFF" stroke="#9F2F2D" strokeWidth="2" />
+          <text x="170" y="83" textAnchor="middle" fontSize="14" fontWeight="800" fill="#9F2F2D">✕</text>
+          <text x="165" y="55" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#9F2F2D">외생성: Cov(Z, u) = 0</text>
+
+          {/* Z -/- Y */}
+          <path d="M 85 190 Q 280 258, 478 192" fill="none" stroke="#9F2F2D" strokeWidth="1.8" strokeDasharray="4 4" />
+          <circle cx="280" cy="224" r="11" fill="#FFFFFF" stroke="#9F2F2D" strokeWidth="2" />
+          <text x="280" y="229" textAnchor="middle" fontSize="14" fontWeight="800" fill="#9F2F2D">✕</text>
+          <text x="280" y="252" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#9F2F2D">배제제약: Z → Y 직접경로 금지 (오직 X 경유!)</text>
+        </g>
+      )}
+
+      {/* Step 4: Summary Box */}
+      {step >= 4 && (
+        <g>
+          <rect x="20" y="16" width="225" height="58" rx="8" fill="#EDF3EC" stroke="#346538" strokeWidth="1.5" />
+          <text x="32" y="37" fontSize="12" fontWeight="700" fill="#2B5B30">2SLS: Cov(X̂, u) = α̂1·Cov(Z, u) = 0</text>
+          <text x="32" y="58" fontSize="12" fontWeight="700" fill="#2B5B30">LATE: λ = ρ / ϕ (순응자 Compliers)</text>
+        </g>
+      )}
+    </svg>
+  );
+}
+
+function SharpRddDiagram({ step }: { step: number }) {
+  return (
+    <svg viewBox="0 0 600 285" style={{ width: '100%', maxWidth: '640px', height: 'auto', display: 'block', margin: '0 auto' }}>
+      {/* Axes */}
+      <line x1="55" y1="235" x2="390" y2="235" stroke="#222222" strokeWidth="2" />
+      <line x1="55" y1="235" x2="55" y2="30" stroke="#222222" strokeWidth="2" />
+      <text x="220" y="266" textAnchor="middle" fontSize="13" fontWeight="600" fill="#222222">할당변수: 나이 a (Running Variable)</text>
+      <text x="14" y="135" fontSize="13" fontWeight="600" fill="#222222" transform="rotate(-90, 22, 135)">사망률 Ma</text>
+
+      {/* Step 4: Bandwidth Shading behind lines */}
+      {step >= 4 && (
+        <g>
+          <rect x="175" y="35" width="90" height="200" fill="#FBF3DB" opacity="0.75" />
+          <text x="220" y="226" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#956400">대역폭 [a0−b, a0+b]</text>
+        </g>
+      )}
+
+      {/* Step 1: Cutoff line */}
+      <line x1="220" y1="30" x2="220" y2="235" stroke="#9F2F2D" strokeWidth="2" strokeDasharray="6 4" />
+      <text x="220" y="22" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#9F2F2D">컷오프 a0 = 21세</text>
+      <text x="135" y="250" textAnchor="middle" fontSize="11.5" fill="#555555">Da = 0 (21세 미만)</text>
+      <text x="305" y="250" textAnchor="middle" fontSize="11.5" fill="#555555">Da = 1 (21세 이상)</text>
+
+      {/* Step 2: Left control function + counterfactual */}
+      {step >= 2 && (
+        <g>
+          <line x1="75" y1="125" x2="220" y2="165" stroke="#1F6C9F" strokeWidth="3.2" />
+          <line x1="220" y1="165" x2="365" y2="205" stroke="#1F6C9F" strokeWidth="2" strokeDasharray="5 4" opacity="0.65" />
+          <circle cx="220" cy="165" r="4.5" fill="#FFFFFF" stroke="#1F6C9F" strokeWidth="2.5" />
+          <text x="135" y="122" textAnchor="middle" fontSize="12" fontWeight="700" fill="#1F6C9F">통제함수 (Da=0)</text>
+          <text x="315" y="212" textAnchor="middle" fontSize="11" fill="#1F6C9F">반사실 연장선</text>
+        </g>
+      )}
+
+      {/* Step 3: Right line + Jump rho */}
+      {step >= 3 && (
+        <g>
+          <line x1="220" y1="95" x2="365" y2="150" stroke="#9F2F2D" strokeWidth="3.2" />
+          <circle cx="220" cy="95" r="4.5" fill="#9F2F2D" />
+          <line x1="228" y1="98" x2="228" y2="162" stroke="#346538" strokeWidth="3" />
+          <text x="275" y="132" fontSize="13" fontWeight="800" fill="#346538">점프 ρ (LATE)</text>
+          <text x="318" y="102" fontSize="11.5" fontWeight="700" fill="#9F2F2D">기울기 γ+δ (Da=1)</text>
+        </g>
+      )}
+
+      {/* Step 4: Nonlinear warning mini-panel (Panel C) */}
+      {step >= 4 && (
+        <g>
+          <rect x="408" y="38" width="178" height="196" rx="10" fill="#FFFFFF" stroke="#E0C9C9" strokeWidth="1.5" />
+          <text x="497" y="60" textAnchor="middle" fontSize="12" fontWeight="700" fill="#9F2F2D">함정 주의: 비선형 곡선</text>
+          <text x="497" y="76" textAnchor="middle" fontSize="11" fill="#666666">(Panel C: 실제 점프 0!)</text>
+          <line x1="428" y1="180" x2="568" y2="180" stroke="#999999" strokeWidth="1.5" />
+          <line x1="498" y1="90" x2="498" y2="180" stroke="#9F2F2D" strokeWidth="1.5" strokeDasharray="4 3" />
+          <path d="M 432 162 C 470 160, 488 150, 498 134 C 508 118, 526 104, 562 102" fill="none" stroke="#1F6C9F" strokeWidth="2.8" />
+          <text x="497" y="202" textAnchor="middle" fontSize="11" fill="#333333">직선으로 무리하게 맞추면</text>
+          <text x="497" y="218" textAnchor="middle" fontSize="11" fontWeight="700" fill="#9F2F2D">가짜 점프로 오해!</text>
+        </g>
+      )}
+    </svg>
+  );
+}
+
+function FuzzyRddDiagram({ step }: { step: number }) {
+  return (
+    <svg viewBox="0 0 600 265" style={{ width: '100%', maxWidth: '640px', height: 'auto', display: 'block', margin: '0 auto' }}>
+      {/* Left: Sharp RD */}
+      <text x="150" y="24" textAnchor="middle" fontSize="13.5" fontWeight="700" fill="#1F6C9F">Sharp RD (완전 순응)</text>
+      <line x1="50" y1="205" x2="255" y2="205" stroke="#222222" strokeWidth="2" />
+      <line x1="50" y1="205" x2="50" y2="45" stroke="#222222" strokeWidth="2" />
+      <text x="38" y="65" textAnchor="end" fontSize="11.5" fill="#444444">1.0</text>
+      <text x="38" y="205" textAnchor="end" fontSize="11.5" fill="#444444">0.0</text>
+      <text x="152" y="226" textAnchor="middle" fontSize="12" fill="#444444">컷오프 c</text>
+      <line x1="152" y1="45" x2="152" y2="205" stroke="#999999" strokeWidth="1.5" strokeDasharray="5 4" />
+      <line x1="55" y1="205" x2="152" y2="205" stroke="#1F6C9F" strokeWidth="3.5" />
+      <line x1="152" y1="62" x2="250" y2="62" stroke="#1F6C9F" strokeWidth="3.5" />
+      <circle cx="152" cy="205" r="4" fill="#FFFFFF" stroke="#1F6C9F" strokeWidth="2.5" />
+      <circle cx="152" cy="62" r="4.5" fill="#1F6C9F" />
+      <text x="195" y="138" fontSize="12" fontWeight="700" fill="#1F6C9F">0 → 1 점프</text>
+
+      {/* Right: Fuzzy RD */}
+      {step >= 2 && (
+        <g>
+          <text x="445" y="24" textAnchor="middle" fontSize="13.5" fontWeight="700" fill="#9F2F2D">Fuzzy RD (불완전 순응 = IV)</text>
+          <line x1="340" y1="205" x2="555" y2="205" stroke="#222222" strokeWidth="2" />
+          <line x1="340" y1="205" x2="340" y2="45" stroke="#222222" strokeWidth="2" />
+          <text x="328" y="65" textAnchor="end" fontSize="11.5" fill="#444444">1.0</text>
+          <text x="328" y="205" textAnchor="end" fontSize="11.5" fill="#444444">0.0</text>
+          <text x="448" y="226" textAnchor="middle" fontSize="12" fill="#444444">컷오프 c</text>
+          <line x1="448" y1="45" x2="448" y2="205" stroke="#999999" strokeWidth="1.5" strokeDasharray="5 4" />
+
+          {/* Smooth rising probability with jump at c */}
+          <path d="M 345 190 Q 400 184, 448 172" fill="none" stroke="#9F2F2D" strokeWidth="3.2" />
+          <path d="M 448 96 Q 500 84, 550 74" fill="none" stroke="#9F2F2D" strokeWidth="3.2" />
+          <circle cx="448" cy="172" r="4" fill="#FFFFFF" stroke="#9F2F2D" strokeWidth="2.5" />
+          <circle cx="448" cy="96" r="4.5" fill="#9F2F2D" />
+          <line x1="455" y1="99" x2="455" y2="169" stroke="#346538" strokeWidth="3" />
+          <text x="464" y="138" fontSize="12" fontWeight="800" fill="#346538">1단계 점프 π1</text>
+        </g>
+      )}
+
+      {/* Step 3 & 4: Formula banner */}
+      {step >= 3 && (
+        <g>
+          <rect x="65" y="236" width="470" height="26" rx="6" fill={step >= 4 ? '#EDF3EC' : '#FBF3DB'} stroke={step >= 4 ? '#346538' : '#E6C978'} strokeWidth="1.2" />
+          <text x="300" y="253" textAnchor="middle" fontSize="12.5" fontWeight="700" fill={step >= 4 ? '#2B5B30' : '#8A5A00'}>
+            {step === 3
+              ? '1단계: D = π0 + π1·1(X≥c) + f(X−c)  |  축약형: Y = α0 + ρ·1(X≥c) + g(X−c)'
+              : 'Fuzzy RD = 2SLS:  τ (LATE) = ρ / π1 = (Y의 컷오프 점프) ÷ (D의 컷오프 점프)'}
+          </text>
+        </g>
+      )}
+    </svg>
+  );
+}
+
+function DidParallelDiagram({ step }: { step: number }) {
+  return (
+    <svg viewBox="0 0 600 285" style={{ width: '100%', maxWidth: '640px', height: 'auto', display: 'block', margin: '0 auto' }}>
+      {/* Axes */}
+      <line x1="65" y1="230" x2="540" y2="230" stroke="#222222" strokeWidth="2" />
+      <line x1="65" y1="230" x2="65" y2="28" stroke="#222222" strokeWidth="2" />
+      <text x="302" y="264" textAnchor="middle" fontSize="13" fontWeight="600" fill="#222222">시간 t (처치 전 Pre → 처치 후 Post)</text>
+      <text x="16" y="135" fontSize="13" fontWeight="600" fill="#222222" transform="rotate(-90, 22, 135)">결과 Y (은행 수)</text>
+
+      {/* Step 1: Time ticks and Policy line */}
+      <line x1="270" y1="30" x2="270" y2="230" stroke="#888888" strokeWidth="2" strokeDasharray="6 4" />
+      <text x="270" y="22" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#555555">정책 시행 시점 (1930 → 1931)</text>
+      <text x="150" y="248" textAnchor="middle" fontSize="12" fill="#444444">Pre (Post=0)</text>
+      <text x="415" y="248" textAnchor="middle" fontSize="12" fill="#444444">Post (Post=1)</text>
+
+      {/* Step 2: Control group (Blue) and Pre-trend of Treated (Red) */}
+      {step >= 2 && (
+        <g>
+          {/* Control group: 8th District */}
+          <polyline points="110,60 270,78 440,145" fill="none" stroke="#1F6C9F" strokeWidth="3.2" />
+          <circle cx="270" cy="78" r="4.5" fill="#1F6C9F" />
+          <circle cx="440" cy="145" r="4.5" fill="#1F6C9F" />
+          <text x="165" y="55" fontSize="12" fontWeight="700" fill="#1F6C9F">통제군 (8지구: C_pre=165)</text>
+          <text x="452" y="150" fontSize="12" fontWeight="700" fill="#1F6C9F">C_post=132</text>
+
+          {/* Treated pre-trend: 6th District */}
+          <polyline points="110,115 270,133" fill="none" stroke="#9F2F2D" strokeWidth="3.2" />
+          <circle cx="270" cy="133" r="4.5" fill="#9F2F2D" />
+          <text x="165" y="148" fontSize="12" fontWeight="700" fill="#9F2F2D">처치군 (6지구: T_pre=135)</text>
+          <text x="185" y="102" fontSize="11.5" fontWeight="600" fill="#346538">사전 평행추세 ∥</text>
+        </g>
+      )}
+
+      {/* Step 3: Counterfactual dashed line */}
+      {step >= 3 && (
+        <g>
+          <line x1="270" y1="133" x2="440" y2="200" stroke="#777777" strokeWidth="2.5" strokeDasharray="6 4" />
+          <circle cx="440" cy="200" r="4.5" fill="#FFFFFF" stroke="#555555" strokeWidth="2.5" />
+          <text x="452" y="205" fontSize="11.5" fontWeight="700" fill="#555555">반사실 (102)</text>
+          <text x="355" y="198" fontSize="11" fill="#666666">T_pre + (C_post−C_pre)</text>
+        </g>
+      )}
+
+      {/* Step 4: Actual Treated Post & DID vertical gap */}
+      {step >= 4 && (
+        <g>
+          <line x1="270" y1="133" x2="440" y2="162" stroke="#9F2F2D" strokeWidth="3.5" />
+          <circle cx="440" cy="162" r="5" fill="#9F2F2D" />
+          <text x="452" y="167" fontSize="12" fontWeight="700" fill="#9F2F2D">실제 T_post=121</text>
+
+          {/* Vertical DID arrow */}
+          <line x1="432" y1="166" x2="432" y2="196" stroke="#346538" strokeWidth="4" />
+          <rect x="305" y="42" width="235" height="58" rx="8" fill="#EDF3EC" stroke="#346538" strokeWidth="1.5" />
+          <text x="318" y="64" fontSize="12.5" fontWeight="700" fill="#2B5B30">DID (δ_DD = β3) = +19개</text>
+          <text x="318" y="85" fontSize="11.5" fill="#2B5B30">= (121 − 135) − (132 − 165)</text>
         </g>
       )}
     </svg>
