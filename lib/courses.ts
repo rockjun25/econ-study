@@ -5,6 +5,7 @@ import { financeFinalData } from './financeFinal';
 import { policyFinalData } from './policyFinal';
 import { koreanEconFinalData } from './koreanEconFinal';
 import { econometricsFinalData } from './econometricsFinal';
+import { envFinalData } from './envFinal';
 
 export const courses: Course[] = [
   {
@@ -551,46 +552,7 @@ export const courses: Course[] = [
           },
         ],
       },
-      final: {
-        week: 15,
-        weight: 35,
-        range: '8~15주차 (세부 범위 공지 대기)',
-        examDate: '2026년 12월 15일(화) 16:30 시작 (16:20 입실 완료, 기존 15:00에서 변경)',
-        examType: 'T/F + 단답 + 서술형 주관식 (엑셀 함수 제외, 분석 목적·개념 중심)',
-        notices: [
-          '시험 시간 변경: 기존 15:00 → 16:30 시작 (16:20까지 10분 전 입실 완료 필수)',
-          '엑셀 함수 자체는 시험에 출제되지 않음',
-          '특정 분석을 왜 해야 하는지 등 분석의 목적과 개념·원리 중심으로 출제 가능',
-        ],
-        topics: [
-          {
-            id: 'env-policy',
-            title: '환경정책 수단',
-            lectureRef: '후반부',
-            concepts: [
-              {
-                title: '환경정책 수단 비교',
-                explanation: '정부가 환경 문제를 해결하는 방법에는 직접 규제(배출량 기준 설정)와 경제적 수단(세금·보조금·배출권 거래)이 있습니다. 경제학자들은 경제적 수단이 비용 효율적이라고 선호합니다.',
-                keyPoints: [
-                  '직접규제(CAC): 기준 초과 시 처벌 → 단순하지만 비용 비효율',
-                  '환경세(피구세): 오염 한 단위당 세금 → 사회적 비용 내재화',
-                  '배출권 거래제(ETS): 총량 설정 후 시장 거래 → 비용효율적',
-                  '보조금: 친환경 행동에 인센티브 (태양광 보조금 등)',
-                ],
-              },
-            ],
-            practiceQuestions: [
-              {
-                question: '배출권 거래제(ETS)와 환경세가 동일한 수준의 오염 감소를 달성할 때 비용 측면에서 어떻게 다른지 설명하시오.',
-                answer: 'ETS: 총 허용 배출량을 설정하고 기업들이 배출권을 거래한다. 감축 비용이 낮은 기업이 더 많이 감축하고 배출권을 팔아 이익을 본다. 환경세: 배출량 단위당 세금을 부과한다. 기업은 세금과 감축 비용을 비교해 행동한다. 두 방식 모두 비용효율적이지만, ETS는 총 배출량이 확실히 정해지는 반면 세금은 배출량 결과가 불확실하다.',
-                type: 'shortAnswer',
-                difficulty: 'intermediate',
-                isLikely: false,
-              },
-            ],
-          },
-        ],
-      },
+      final: envFinalData,
     },
   },
 
