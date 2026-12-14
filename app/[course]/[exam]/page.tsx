@@ -101,8 +101,8 @@ export default function ExamPage({ params }: Props) {
       show: hasQuiz,
     },
     { key: 'glossary', label: `약어 사전 (${examContent.glossary?.length ?? 0})`, show: hasGlossary },
-    { key: 'concepts', label: hasNumberedStudy ? '계산 공식 요약' : '비유 · 풀이 레시피', show: true },
-    { key: 'practice', label: '주관식 · 연습문제', show: true },
+    { key: 'concepts', label: hasNumberedStudy ? '계산 공식 요약' : '예상문제 + 개념설명', show: true },
+    { key: 'practice', label: '주관식 · 연습문제만 보기', show: true },
   ];
 
   const needsTopicSidebar = activeTab === 'concepts' || activeTab === 'practice';
@@ -833,11 +833,135 @@ function MultiChoiceQuizTab({
 }
 
 function ConceptsTab({ topic, accentColor, accentText }: { topic: Topic; accentColor: string; accentText: string }) {
+  const [showAnswers, setShowAnswers] = useState<boolean>(true);
+  const hasPractice = topic.practiceQuestions && topic.practiceQuestions.length > 0;
+
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', maxWidth: '1120px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '22px', maxWidth: '1120px' }}>
       <h2 style={{ fontSize: '23px', fontWeight: 700, letterSpacing: '-0.02em', color: '#111111', margin: 0 }}>
         {topic.title}
       </h2>
+
+      {/* Top Section: Practice / Sample Questions & Model Answers FIRST */}
+      {hasPractice && (
+        <div
+          style={{
+            background: '#FFFFFF',
+            border: `1.5px solid ${accentText}`,
+            borderRadius: '12px',
+            padding: '24px 28px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '16px',
+          }}
+          className="animate-fade-up"
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
+            <div>
+              <span
+                style={{
+                  display: 'inline-block',
+                  fontSize: '11.5px',
+                  fontWeight: 700,
+                  padding: '3px 9px',
+                  borderRadius: '9999px',
+                  background: accentColor,
+                  color: accentText,
+                  marginBottom: '6px',
+                }}
+              >
+                먼저 확인 · 이 단원 출제 예상문제 ({topic.practiceQuestions.length}문제)
+              </span>
+              <div style={{ fontSize: '14px', color: '#666664' }}>
+                시험에 나올 문제와 모범 답안을 먼저 본 뒤, 바로 아래 개념 설명과 그래프로 원리를 이해하세요.
+              </div>
+            </div>
+            <button
+              onClick={() => setShowAnswers((v) => !v)}
+              style={{
+                padding: '6px 13px',
+                borderRadius: '7px',
+                border: '1px solid #DDDDDD',
+                background: showAnswers ? '#111111' : '#FFFFFF',
+                color: showAnswers ? '#FFFFFF' : '#333333',
+                fontSize: '12.5px',
+                fontWeight: 600,
+                cursor: 'pointer',
+              }}
+            >
+              {showAnswers ? '모범답안 가리기' : '모범답안 펼치기'}
+            </button>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            {topic.practiceQuestions.map((q, qi) => (
+              <div
+                key={qi}
+                style={{
+                  background: '#FAF9F6',
+                  border: '1px solid #EAEAEA',
+                  borderRadius: '10px',
+                  padding: '18px 22px',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', marginBottom: showAnswers ? '12px' : 0 }}>
+                  <span
+                    style={{
+                      flexShrink: 0,
+                      width: '24px',
+                      height: '24px',
+                      borderRadius: '50%',
+                      background: accentColor,
+                      color: accentText,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      marginTop: '2px',
+                    }}
+                  >
+                    {qi + 1}
+                  </span>
+                  <div style={{ fontSize: '15.5px', fontWeight: 700, color: '#111111', lineHeight: 1.65 }}>
+                    {q.question}
+                  </div>
+                </div>
+                {showAnswers && (
+                  <div
+                    style={{
+                      marginLeft: '34px',
+                      background: '#FFFFFF',
+                      border: '1px solid #E5E7E5',
+                      borderLeft: `3.5px solid ${accentText}`,
+                      borderRadius: '8px',
+                      padding: '14px 18px',
+                    }}
+                  >
+                    <div style={{ fontSize: '12px', fontWeight: 700, color: accentText, marginBottom: '6px' }}>
+                      만점 모범 답안
+                    </div>
+                    <div style={{ fontSize: '14.5px', color: '#222222', lineHeight: 1.85, whiteSpace: 'pre-line' }}>
+                      {q.answer}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Divider Heading for Concept Explanations Below */}
+      {hasPractice && (
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '4px' }}>
+          <span style={{ fontSize: '15px', fontWeight: 700, color: '#111111' }}>
+            위 문제를 이해하기 위한 상세 개념 설명 · 비유 · 그래프
+          </span>
+          <div style={{ flex: 1, height: '1px', background: '#E2E2DF' }} />
+        </div>
+      )}
+
       {topic.concepts.map((concept, i) => (
         <div
           key={i}
