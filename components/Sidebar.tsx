@@ -1,13 +1,17 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { courses } from '@/lib/courses';
 
-export default function Sidebar() {
+export default function Sidebar({
+  open = true,
+  onToggle,
+}: {
+  open?: boolean;
+  onToggle?: () => void;
+}) {
   const pathname = usePathname();
-  const router = useRouter();
-  const canGoBack = pathname !== '/';
 
   return (
     <aside
@@ -21,7 +25,9 @@ export default function Sidebar() {
         borderRight: '1px solid #EAEAEA',
         display: 'flex',
         flexDirection: 'column',
-        zIndex: 10,
+        zIndex: 20,
+        transform: open ? 'translateX(0)' : 'translateX(-100%)',
+        transition: 'transform 200ms ease',
       }}
     >
       {/* Header */}
@@ -31,7 +37,7 @@ export default function Sidebar() {
           borderBottom: '1px solid #EAEAEA',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '8px' }}>
           <Link href="/" style={{ textDecoration: 'none' }}>
             <div
               style={{
@@ -56,27 +62,27 @@ export default function Sidebar() {
               경제학 스터디
             </div>
           </Link>
-          {canGoBack && (
+          {onToggle && (
             <button
-              onClick={() => router.back()}
-              title="뒤로가기"
+              onClick={onToggle}
+              title="사이드바 접기"
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                width: '28px',
-                height: '28px',
+                width: '30px',
+                height: '30px',
                 borderRadius: '6px',
                 border: '1px solid #EAEAEA',
                 background: '#FFFFFF',
                 cursor: 'pointer',
-                color: '#787774',
+                color: '#555555',
                 flexShrink: 0,
                 marginTop: '2px',
               }}
             >
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <path d="M9 2L4 7l5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M8.5 2.5L4 7l4.5 4.5M12 2.5L7.5 7 12 11.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
           )}
